@@ -1,0 +1,49 @@
+{
+ "classes": [
+  {
+   "id": "C1",
+   "name": "Mobility & back care",
+   "day": "Monday",
+   "time": "18:00",
+   "minutes": 45,
+   "coach": "Coach Hela",
+   "spots_left": 6
+  },
+  {
+   "id": "C2",
+   "name": "Spinning",
+   "day": "Tuesday",
+   "time": "19:00",
+   "minutes": 45,
+   "coach": "Coach Amine",
+   "spots_left": 0
+  },
+  {
+   "id": "C3",
+   "name": "Beginners' machine circuit",
+   "day": "Wednesday",
+   "time": "17:30",
+   "minutes": 60,
+   "coach": "Coach Hela",
+   "spots_left": 4
+  },
+  {
+   "id": "C4",
+   "name": "Core & stretching",
+   "day": "Thursday",
+   "time": "18:30",
+   "minutes": 40,
+   "coach": "Coach Amine",
+   "spots_left": 8
+  },
+  {
+   "id": "C5",
+   "name": "HIIT (jumping)",
+   "day": "Saturday",
+   "time": "10:00",
+   "minutes": 40,
+   "coach": "Coach Amine",
+   "spots_left": 5
+  }
+ ]
+}

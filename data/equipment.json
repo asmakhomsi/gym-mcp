@@ -1,0 +1,278 @@
+{
+ "gym": "Atlas Gym (fictional)",
+ "updated": "2026-12-03",
+ "note": "Machines not in this list do not exist in the gym (no hack squat, no pendulum squat, no belt squat).",
+ "equipment": [
+  {
+   "id": "leg_press",
+   "name": "Leg press machine",
+   "muscles": "legs: quads, glutes",
+   "kind": "machine",
+   "status": "out_of_order",
+   "substitute": "smith_squat",
+   "tags": [
+    "knee_load"
+   ]
+  },
+  {
+   "id": "smith_squat",
+   "name": "Smith machine squat",
+   "muscles": "legs: quads, glutes",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "goblet_squat",
+   "tags": [
+    "knee_load",
+    "deep_knee_bend"
+   ]
+  },
+  {
+   "id": "leg_extension",
+   "name": "Leg extension machine",
+   "muscles": "legs: quads",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "goblet_squat",
+   "tags": [
+    "knee_load",
+    "knee_isolation"
+   ]
+  },
+  {
+   "id": "lying_leg_curl",
+   "name": "Lying leg curl machine",
+   "muscles": "legs: hamstrings",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "romanian_deadlift_db",
+   "tags": []
+  },
+  {
+   "id": "hip_thrust",
+   "name": "Hip thrust machine",
+   "muscles": "legs: glutes",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "glute_bridge",
+   "tags": []
+  },
+  {
+   "id": "hip_abductor",
+   "name": "Hip abductor machine",
+   "muscles": "legs: glutes (outer hip)",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "cable_kickback",
+   "tags": []
+  },
+  {
+   "id": "calf_raise",
+   "name": "Standing calf raise machine",
+   "muscles": "legs: calves",
+   "kind": "machine",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  },
+  {
+   "id": "chest_press",
+   "name": "Seated chest press machine",
+   "muscles": "upper push: chest, triceps",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "db_bench_press",
+   "tags": []
+  },
+  {
+   "id": "pec_deck",
+   "name": "Pec deck machine",
+   "muscles": "upper push: chest",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "cable_fly",
+   "tags": []
+  },
+  {
+   "id": "shoulder_press",
+   "name": "Seated shoulder press machine",
+   "muscles": "upper push: shoulders",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "db_shoulder_press",
+   "tags": [
+    "overhead"
+   ]
+  },
+  {
+   "id": "lat_pulldown",
+   "name": "Lat pulldown machine",
+   "muscles": "upper pull: back, biceps",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "assisted_pullup",
+   "tags": []
+  },
+  {
+   "id": "seated_row",
+   "name": "Seated cable row",
+   "muscles": "upper pull: back",
+   "kind": "machine",
+   "status": "working",
+   "substitute": "db_row",
+   "tags": []
+  },
+  {
+   "id": "assisted_pullup",
+   "name": "Assisted pull-up machine",
+   "muscles": "upper pull: back",
+   "kind": "machine",
+   "status": "out_of_order",
+   "substitute": "lat_pulldown",
+   "tags": []
+  },
+  {
+   "id": "cable_station",
+   "name": "Cable station (cable fly, kickback, face pull, triceps pushdown)",
+   "muscles": "multiple",
+   "kind": "machine",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  },
+  {
+   "id": "goblet_squat",
+   "name": "Goblet squat (dumbbell)",
+   "muscles": "legs: quads, glutes",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": [
+    "knee_load",
+    "deep_knee_bend"
+   ]
+  },
+  {
+   "id": "glute_bridge",
+   "name": "Glute bridge (floor, dumbbell)",
+   "muscles": "legs: glutes",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  },
+  {
+   "id": "romanian_deadlift_db",
+   "name": "Romanian deadlift (dumbbells)",
+   "muscles": "legs: hamstrings, lower back",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": [
+    "back_load"
+   ]
+  },
+  {
+   "id": "db_bench_press",
+   "name": "Dumbbell bench press",
+   "muscles": "upper push: chest",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  },
+  {
+   "id": "db_shoulder_press",
+   "name": "Dumbbell shoulder press",
+   "muscles": "upper push: shoulders",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": [
+    "overhead"
+   ]
+  },
+  {
+   "id": "db_row",
+   "name": "One-arm dumbbell row",
+   "muscles": "upper pull: back",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  },
+  {
+   "id": "barbell_back_squat",
+   "name": "Barbell back squat (squat rack)",
+   "muscles": "legs: quads, glutes",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": [
+    "knee_load",
+    "deep_knee_bend",
+    "back_load",
+    "barbell"
+   ]
+  },
+  {
+   "id": "barbell_deadlift",
+   "name": "Barbell deadlift",
+   "muscles": "full body: back, legs",
+   "kind": "free_weight",
+   "status": "working",
+   "substitute": null,
+   "tags": [
+    "back_load",
+    "barbell"
+   ]
+  },
+  {
+   "id": "box_jump",
+   "name": "Box jumps",
+   "muscles": "legs: power",
+   "kind": "bodyweight",
+   "status": "working",
+   "substitute": null,
+   "tags": [
+    "jumping",
+    "knee_load"
+   ]
+  },
+  {
+   "id": "plank",
+   "name": "Plank",
+   "muscles": "core",
+   "kind": "bodyweight",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  },
+  {
+   "id": "treadmill",
+   "name": "Treadmill",
+   "muscles": "cardio",
+   "kind": "cardio",
+   "status": "working",
+   "substitute": "bike",
+   "tags": []
+  },
+  {
+   "id": "bike",
+   "name": "Stationary bike",
+   "muscles": "cardio",
+   "kind": "cardio",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  },
+  {
+   "id": "rower",
+   "name": "Rowing machine",
+   "muscles": "cardio, upper pull",
+   "kind": "cardio",
+   "status": "working",
+   "substitute": null,
+   "tags": []
+  }
+ ]
+}

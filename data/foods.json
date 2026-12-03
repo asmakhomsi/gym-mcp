@@ -1,0 +1,451 @@
+{
+ "note": "Atlas Gym food table, values per portion (approximate).",
+ "foods": [
+  {
+   "id": "egg",
+   "name": "Egg (boiled or omelette)",
+   "portion": "1 egg",
+   "kcal": 72,
+   "protein_g": 6.3,
+   "carbs_g": 0.4,
+   "fat_g": 5,
+   "contains": [
+    "egg"
+   ],
+   "price_tnd": 0.4
+  },
+  {
+   "id": "baguette",
+   "name": "Baguette",
+   "portion": "1/4 baguette (60 g)",
+   "kcal": 160,
+   "protein_g": 5.4,
+   "carbs_g": 32,
+   "fat_g": 1,
+   "contains": [
+    "wheat"
+   ],
+   "price_tnd": 0.2
+  },
+  {
+   "id": "coffee_milk",
+   "name": "Coffee with milk (direct)",
+   "portion": "1 cup",
+   "kcal": 60,
+   "protein_g": 3,
+   "carbs_g": 5,
+   "fat_g": 3,
+   "contains": [
+    "milk"
+   ],
+   "price_tnd": 0.6
+  },
+  {
+   "id": "chicken_breast",
+   "name": "Grilled chicken breast",
+   "portion": "150 g",
+   "kcal": 248,
+   "protein_g": 46,
+   "carbs_g": 0,
+   "fat_g": 5.4,
+   "contains": [
+    "chicken"
+   ],
+   "price_tnd": 4.5
+  },
+  {
+   "id": "rice",
+   "name": "Cooked white rice",
+   "portion": "1 cup (160 g)",
+   "kcal": 205,
+   "protein_g": 4.3,
+   "carbs_g": 45,
+   "fat_g": 0.4,
+   "contains": [],
+   "price_tnd": 0.5
+  },
+  {
+   "id": "couscous",
+   "name": "Couscous with vegetables",
+   "portion": "1 plate (300 g)",
+   "kcal": 420,
+   "protein_g": 13,
+   "carbs_g": 72,
+   "fat_g": 9,
+   "contains": [
+    "wheat"
+   ],
+   "price_tnd": 2.5
+  },
+  {
+   "id": "lentils",
+   "name": "Lentil stew (adas)",
+   "portion": "1 bowl (300 g)",
+   "kcal": 330,
+   "protein_g": 21,
+   "carbs_g": 48,
+   "fat_g": 6,
+   "contains": [],
+   "price_tnd": 1.2
+  },
+  {
+   "id": "lablabi",
+   "name": "Lablabi (chickpea soup) with egg",
+   "portion": "1 bowl",
+   "kcal": 450,
+   "protein_g": 20,
+   "carbs_g": 55,
+   "fat_g": 16,
+   "contains": [
+    "chickpea",
+    "egg",
+    "wheat"
+   ],
+   "price_tnd": 3.0
+  },
+  {
+   "id": "ojja",
+   "name": "Ojja (eggs in tomato sauce)",
+   "portion": "1 plate (2 eggs)",
+   "kcal": 300,
+   "protein_g": 14,
+   "carbs_g": 12,
+   "fat_g": 22,
+   "contains": [
+    "egg"
+   ],
+   "price_tnd": 2.5
+  },
+  {
+   "id": "tuna_can",
+   "name": "Canned tuna in water",
+   "portion": "1 can (120 g)",
+   "kcal": 130,
+   "protein_g": 29,
+   "carbs_g": 0,
+   "fat_g": 1,
+   "contains": [
+    "tuna",
+    "fish"
+   ],
+   "price_tnd": 3.2
+  },
+  {
+   "id": "tuna_omelette",
+   "name": "Tuna omelette (tajine-style)",
+   "portion": "1 portion",
+   "kcal": 380,
+   "protein_g": 32,
+   "carbs_g": 6,
+   "fat_g": 25,
+   "contains": [
+    "tuna",
+    "fish",
+    "egg"
+   ],
+   "price_tnd": 3.5
+  },
+  {
+   "id": "brik",
+   "name": "Brik with egg and tuna",
+   "portion": "1 piece",
+   "kcal": 290,
+   "protein_g": 12,
+   "carbs_g": 20,
+   "fat_g": 18,
+   "contains": [
+    "tuna",
+    "fish",
+    "egg",
+    "wheat"
+   ],
+   "price_tnd": 2.0
+  },
+  {
+   "id": "grilled_fish",
+   "name": "Grilled sea bream (dorade)",
+   "portion": "1 fish (250 g)",
+   "kcal": 320,
+   "protein_g": 48,
+   "carbs_g": 0,
+   "fat_g": 13,
+   "contains": [
+    "fish"
+   ],
+   "price_tnd": 9.0
+  },
+  {
+   "id": "beef_lean",
+   "name": "Lean beef (grilled)",
+   "portion": "150 g",
+   "kcal": 300,
+   "protein_g": 40,
+   "carbs_g": 0,
+   "fat_g": 15,
+   "contains": [
+    "beef"
+   ],
+   "price_tnd": 7.0
+  },
+  {
+   "id": "turkey_slices",
+   "name": "Turkey breast slices",
+   "portion": "100 g",
+   "kcal": 110,
+   "protein_g": 22,
+   "carbs_g": 2,
+   "fat_g": 1.5,
+   "contains": [
+    "turkey"
+   ],
+   "price_tnd": 3.0
+  },
+  {
+   "id": "chicken_liver",
+   "name": "Chicken liver (sauteed)",
+   "portion": "150 g",
+   "kcal": 250,
+   "protein_g": 36,
+   "carbs_g": 1,
+   "fat_g": 10,
+   "contains": [
+    "liver"
+   ],
+   "price_tnd": 2.5
+  },
+  {
+   "id": "yogurt",
+   "name": "Plain yogurt (Delice)",
+   "portion": "1 pot (110 g)",
+   "kcal": 70,
+   "protein_g": 4,
+   "carbs_g": 6,
+   "fat_g": 3.5,
+   "contains": [
+    "milk"
+   ],
+   "price_tnd": 0.6
+  },
+  {
+   "id": "greek_yogurt",
+   "name": "Greek-style yogurt",
+   "portion": "1 pot (150 g)",
+   "kcal": 140,
+   "protein_g": 14,
+   "carbs_g": 6,
+   "fat_g": 7,
+   "contains": [
+    "milk"
+   ],
+   "price_tnd": 2.0
+  },
+  {
+   "id": "ricotta",
+   "name": "Ricotta",
+   "portion": "100 g",
+   "kcal": 150,
+   "protein_g": 10,
+   "carbs_g": 4,
+   "fat_g": 10,
+   "contains": [
+    "milk"
+   ],
+   "price_tnd": 2.2
+  },
+  {
+   "id": "milk",
+   "name": "Semi-skimmed milk",
+   "portion": "1 glass (250 ml)",
+   "kcal": 115,
+   "protein_g": 8,
+   "carbs_g": 12,
+   "fat_g": 4,
+   "contains": [
+    "milk"
+   ],
+   "price_tnd": 0.6
+  },
+  {
+   "id": "cheese",
+   "name": "Cheese portion",
+   "portion": "30 g",
+   "kcal": 100,
+   "protein_g": 6.5,
+   "carbs_g": 0.5,
+   "fat_g": 8,
+   "contains": [
+    "milk"
+   ],
+   "price_tnd": 1.0
+  },
+  {
+   "id": "whey_shake",
+   "name": "Whey shake (gym cafe)",
+   "portion": "1 scoop in water",
+   "kcal": 120,
+   "protein_g": 24,
+   "carbs_g": 3,
+   "fat_g": 1.5,
+   "contains": [
+    "milk"
+   ],
+   "price_tnd": 3.5
+  },
+  {
+   "id": "oats",
+   "name": "Oats",
+   "portion": "50 g",
+   "kcal": 190,
+   "protein_g": 6.5,
+   "carbs_g": 33,
+   "fat_g": 3.5,
+   "contains": [
+    "oats"
+   ],
+   "price_tnd": 0.5
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "portion": "1 medium",
+   "kcal": 105,
+   "protein_g": 1.3,
+   "carbs_g": 27,
+   "fat_g": 0.4,
+   "contains": [],
+   "price_tnd": 0.5
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "portion": "1 medium",
+   "kcal": 95,
+   "protein_g": 0.5,
+   "carbs_g": 25,
+   "fat_g": 0.3,
+   "contains": [],
+   "price_tnd": 0.5
+  },
+  {
+   "id": "dates",
+   "name": "Dates (deglet nour)",
+   "portion": "5 dates (40 g)",
+   "kcal": 115,
+   "protein_g": 1,
+   "carbs_g": 30,
+   "fat_g": 0.2,
+   "contains": [],
+   "price_tnd": 0.8
+  },
+  {
+   "id": "almonds",
+   "name": "Almonds",
+   "portion": "30 g",
+   "kcal": 175,
+   "protein_g": 6,
+   "carbs_g": 6,
+   "fat_g": 15,
+   "contains": [
+    "nuts"
+   ],
+   "price_tnd": 1.5
+  },
+  {
+   "id": "salad",
+   "name": "Mechouia or green salad with olive oil",
+   "portion": "1 bowl",
+   "kcal": 150,
+   "protein_g": 3,
+   "carbs_g": 12,
+   "fat_g": 10,
+   "contains": [],
+   "price_tnd": 1.0
+  },
+  {
+   "id": "sweet_potato",
+   "name": "Baked sweet potato",
+   "portion": "200 g",
+   "kcal": 180,
+   "protein_g": 4,
+   "carbs_g": 41,
+   "fat_g": 0.3,
+   "contains": [],
+   "price_tnd": 0.8
+  },
+  {
+   "id": "whole_bread",
+   "name": "Wholemeal bread (tabouna)",
+   "portion": "2 slices (60 g)",
+   "kcal": 150,
+   "protein_g": 6,
+   "carbs_g": 27,
+   "fat_g": 2,
+   "contains": [
+    "wheat"
+   ],
+   "price_tnd": 0.4
+  },
+  {
+   "id": "chickpeas",
+   "name": "Boiled chickpeas",
+   "portion": "1 cup (160 g)",
+   "kcal": 270,
+   "protein_g": 14.5,
+   "carbs_g": 45,
+   "fat_g": 4,
+   "contains": [
+    "chickpea"
+   ],
+   "price_tnd": 0.8
+  },
+  {
+   "id": "shawarma",
+   "name": "Chicken shawarma sandwich",
+   "portion": "1 sandwich",
+   "kcal": 620,
+   "protein_g": 32,
+   "carbs_g": 58,
+   "fat_g": 28,
+   "contains": [
+    "chicken",
+    "wheat"
+   ],
+   "price_tnd": 8.0
+  },
+  {
+   "id": "coke",
+   "name": "Coca-Cola",
+   "portion": "1 can (330 ml)",
+   "kcal": 140,
+   "protein_g": 0,
+   "carbs_g": 35,
+   "fat_g": 0,
+   "contains": [],
+   "price_tnd": 1.5
+  },
+  {
+   "id": "olive_oil",
+   "name": "Olive oil",
+   "portion": "1 tbsp",
+   "kcal": 120,
+   "protein_g": 0,
+   "carbs_g": 0,
+   "fat_g": 14,
+   "contains": [],
+   "price_tnd": 0.3
+  },
+  {
+   "id": "pasta",
+   "name": "Cooked pasta",
+   "portion": "1 plate (200 g)",
+   "kcal": 315,
+   "protein_g": 11,
+   "carbs_g": 62,
+   "fat_g": 2,
+   "contains": [
+    "wheat"
+   ],
+   "price_tnd": 0.8
+  }
+ ]
+}

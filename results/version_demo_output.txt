@@ -1,0 +1,10 @@
+[1] skills/list -> build-workout-plan v1.0.0; loaded and verified
+    rule: 5. **Every session** starts with a 10-minute warm-up on `bike` or `treadmill` and ends with 5 minutes of stretching.
+[2] coach publishes: build-workout-plan: metadata.version 1.0.0 -> 1.1.0 (new rule: plank at the end of every session)  (server NOT restarted)
+[3] host loads the skill again:
+    approved earlier (v1.0.0, digests unchanged)
+    digest mismatch with retained manifest -> refreshed with skills/get
+    CHANGED: v1.0.0 -> v1.1.0, files changed -> previous approval revoked -> approved by user
+    rule: 5. **Every session** starts with a 10-minute warm-up on `bike` or `treadmill`, ends with 3 x 30 s of `plank` (new coach rule, Dec 2026) and then 5 minutes of stretching.
+[4] skills/list now: {'build-workout-plan': '1.1.0', 'daily-nutrition-coach': '1.0.0', 'meal-prep-plan': '1.0.0'}
+(file restored to v1.0.0; run with --keep to keep v1.1.0)

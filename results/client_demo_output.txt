@@ -1,0 +1,37 @@
+== 1. Server capabilities
+   resources: True   extensions: {"io.modelcontextprotocol/skills": {"directoryRead": false}}
+   12 tools: list_equipment, get_class_schedule, book_class, get_member_profile, save_member_profile, update_food_preferences, search_foods, calc_nutrition_targets, log_food, get_day_summary, save_workout_plan, save_meal_plan
+
+== 2. skills/list
+   - build-workout-plan  v1.0.0  (2 files)
+     Build or change a member's workout plan at Atlas Gym (full programme, a single day such as leg day, or a plan around an injury or a broken machine), following the head coach's rules and using only the gym's working machines.
+       skill://build-workout-plan/SKILL.md  1993 B  sha256:a30ab3f24758...
+       skill://build-workout-plan/references/coach-rules.md  1650 B  sha256:a7c1ee57b6d2...
+   - daily-nutrition-coach  v1.0.0  (1 files)
+     Track what an Atlas Gym member ate today and suggest the rest of the day's meals (what is missing, pre-workout snack, dinner, water). Also use when a member says they don't like a food.
+       skill://daily-nutrition-coach/SKILL.md  2001 B  sha256:ad1d54bcd927...
+   - meal-prep-plan  v1.0.0  (3 files)
+     Create a member's weekly meal-prep plan at Atlas Gym (calories, protein and water targets, prepared meals for the week, shopping list) following the gym nutritionist's rules and the member's tastes, allergies and budget.
+       skill://meal-prep-plan/SKILL.md  2093 B  sha256:b9a24cb8d051...
+       skill://meal-prep-plan/assets/meal-prep-template.md  788 B  sha256:80cb89fe6b99...
+       skill://meal-prep-plan/references/nutrition-rules.md  1214 B  sha256:0872743f5da8...
+   (full JSON saved to results/skills_list.json)
+
+== 3. skills/get (load by URI)
+   skill://meal-prep-plan/SKILL.md -> meal-prep-plan v1.0.0
+   skill://does-not-exist/SKILL.md -> error -32602: Unknown skill: skill://does-not-exist/SKILL.md
+
+== 4. resources/read + verification (size, sha256, frontmatter, approval)
+   skill://build-workout-plan/SKILL.md: 1993 B verified
+   skill://daily-nutrition-coach/SKILL.md: 2001 B verified
+   skill://meal-prep-plan/SKILL.md: 2093 B verified
+     approval: skill://build-workout-plan/SKILL.md: new skill v1.0.0 -> approved by user
+     approval: skill://daily-nutrition-coach/SKILL.md: new skill v1.0.0 -> approved by user
+     approval: skill://meal-prep-plan/SKILL.md: new skill v1.0.0 -> approved by user
+   supporting file assets/meal-prep-template.md verified (788 B): "# Your meal prep for the week: {name}"
+   reading a file outside the manifest is refused: ../daily-nutrition-coach/SKILL.md is outside the skill's root directory
+
+== 5. build-workout-plan as the model receives it
+   |   version: 1.0.0
+   |   updated: "2026-12-01"
+   | 5. **Every session** starts with a 10-minute warm-up on `bike` or `treadmill` and ends with 5 minutes of stretching.

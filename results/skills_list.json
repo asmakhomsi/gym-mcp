@@ -1,0 +1,85 @@
+{
+  "resultType": "complete",
+  "skills": [
+    {
+      "uri": "skill://build-workout-plan/SKILL.md",
+      "frontmatter": {
+        "name": "build-workout-plan",
+        "description": "Build or change a member's workout plan at Atlas Gym (full programme, a single day such as leg day, or a plan around an injury or a broken machine), following the head coach's rules and using only the gym's working machines.",
+        "metadata": {
+          "version": "1.0.0",
+          "owner": "Atlas Gym head coach (Coach Hela)",
+          "updated": "2026-12-01"
+        }
+      },
+      "resources": [
+        {
+          "uri": "skill://build-workout-plan/references/coach-rules.md",
+          "digest": "sha256:a7c1ee57b6d203cab29d6e6eb6f14bd4f34b580a6992ba556a8f12b88c70043b",
+          "size": 1650
+        },
+        {
+          "uri": "skill://build-workout-plan/SKILL.md",
+          "digest": "sha256:a30ab3f2475899cc980c8abddfdf5f359379d89dd093f800f08f31cf04ae66d1",
+          "size": 1993
+        }
+      ]
+    },
+    {
+      "uri": "skill://daily-nutrition-coach/SKILL.md",
+      "frontmatter": {
+        "name": "daily-nutrition-coach",
+        "description": "Track what an Atlas Gym member ate today and suggest the rest of the day's meals (what is missing, pre-workout snack, dinner, water). Also use when a member says they don't like a food.",
+        "metadata": {
+          "version": "1.0.0",
+          "owner": "Atlas Gym nutritionist",
+          "updated": "2026-12-01"
+        }
+      },
+      "resources": [
+        {
+          "uri": "skill://daily-nutrition-coach/SKILL.md",
+          "digest": "sha256:ad1d54bcd927e2a0ddda23bca1f07caefc5ee5cf93e259f68b79608b62870d52",
+          "size": 2001
+        }
+      ]
+    },
+    {
+      "uri": "skill://meal-prep-plan/SKILL.md",
+      "frontmatter": {
+        "name": "meal-prep-plan",
+        "description": "Create a member's weekly meal-prep plan at Atlas Gym (calories, protein and water targets, prepared meals for the week, shopping list) following the gym nutritionist's rules and the member's tastes, allergies and budget.",
+        "metadata": {
+          "version": "1.0.0",
+          "owner": "Atlas Gym nutritionist",
+          "updated": "2026-12-01"
+        }
+      },
+      "resources": [
+        {
+          "uri": "skill://meal-prep-plan/assets/meal-prep-template.md",
+          "digest": "sha256:80cb89fe6b9922c35638c975326c29d6b6828f8c72ffc088c1fca1088cd57cb5",
+          "size": 788
+        },
+        {
+          "uri": "skill://meal-prep-plan/references/nutrition-rules.md",
+          "digest": "sha256:0872743f5da8453dd0a6b5370f02f73c846534ca0fd3a67c745442d1cba44997",
+          "size": 1214
+        },
+        {
+          "uri": "skill://meal-prep-plan/SKILL.md",
+          "digest": "sha256:b9a24cb8d051df7009448594305309bce7a864bd3965c8aabdfd3dfaa5e2ddff",
+          "size": 2093
+        }
+      ]
+    }
+  ],
+  "ttlMs": 0,
+  "cacheScope": "public",
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "atlas-gym",
+      "version": "1.0.0"
+    }
+  }
+}

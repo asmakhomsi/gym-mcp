@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "atlas-gym": {
+      "command": "python",
+      "args": [
+        "-m",
+        "atlasfit.server"
+      ],
+      "env": {
+        "PYTHONPATH": "."
+      }
+    }
+  }
+}
