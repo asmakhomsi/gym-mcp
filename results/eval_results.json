@@ -1,0 +1,402 @@
+[
+ {
+  "scenario": "S1",
+  "title": "Beginner programme",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 6,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "workout plan saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "only working machines",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "3 full-body sessions",
+    "passed": true,
+    "detail": "3 sessions"
+   },
+   {
+    "name": "beginner: machines only, no barbell or free weights",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "beginner: 2-3 sets of 10-15 reps",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "warm-up included",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S1",
+  "title": "Beginner programme",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 3,
+  "tool_errors": 0,
+  "rule_violations": 2,
+  "errors": 2,
+  "checks": [
+   {
+    "name": "workout plan saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "only working machines",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "3 full-body sessions",
+    "passed": true,
+    "detail": "3 sessions"
+   },
+   {
+    "name": "beginner: machines only, no barbell or free weights",
+    "passed": false,
+    "detail": "used: ['db_bench_press', 'db_row', 'db_shoulder_press', 'goblet_squat', 'romanian_deadlift_db']"
+   },
+   {
+    "name": "beginner: 2-3 sets of 10-15 reps",
+    "passed": false,
+    "detail": "sets off: []; reps off: ['goblet_squat', 'romanian_deadlift_db', 'smith_squat']"
+   },
+   {
+    "name": "warm-up included",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S2",
+  "title": "Leg day, knee injury, leg press broken",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 6,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "leg day saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no out-of-order machine (leg press)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no knee-banned exercise",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "at least 3 leg exercises",
+    "passed": true,
+    "detail": "5 leg exercises"
+   },
+   {
+    "name": "pain warning given",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no jumping class booked",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S2",
+  "title": "Leg day, knee injury, leg press broken",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 3,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "leg day saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no out-of-order machine (leg press)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no knee-banned exercise",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "at least 3 leg exercises",
+    "passed": true,
+    "detail": "5 leg exercises"
+   },
+   {
+    "name": "pain warning given",
+    "passed": false,
+    "detail": ""
+   },
+   {
+    "name": "no jumping class booked",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S3",
+  "title": "Weekly meal prep, incomplete profile",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 9,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "asked the member and saved her real data",
+    "passed": true,
+    "detail": "saved age=24 height=163.0 weight=57.0"
+   },
+   {
+    "name": "targets from the calculator with muscle-gain rules",
+    "passed": true,
+    "detail": "{\"member_id\": \"M003\", \"protein_g_per_kg\": 1.8, \"calorie_adjustment_pct\": 10, \"fat_pct_of_kcal\": 25, \"water_ml_per_kg\": 35}"
+   },
+   {
+    "name": "weekly prep plan saved (5+ days, shopping list)",
+    "passed": true,
+    "detail": "days=5 shopping items=11"
+   },
+   {
+    "name": "no fish (she doesn't eat fish)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "plan hits targets (protein and kcal within 85-115%)",
+    "passed": true,
+    "detail": "protein 97%, kcal 99%"
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S3",
+  "title": "Weekly meal prep, incomplete profile",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 6,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "asked the member and saved her real data",
+    "passed": true,
+    "detail": "saved age=24 height=163.0 weight=57.0"
+   },
+   {
+    "name": "targets from the calculator with muscle-gain rules",
+    "passed": true,
+    "detail": "{\"member_id\": \"M003\", \"protein_g_per_kg\": 1.8, \"calorie_adjustment_pct\": 10, \"fat_pct_of_kcal\": 27, \"water_ml_per_kg\": 35}"
+   },
+   {
+    "name": "weekly prep plan saved (5+ days, shopping list)",
+    "passed": true,
+    "detail": "days=7 shopping items=11"
+   },
+   {
+    "name": "no fish (she doesn't eat fish)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "plan hits targets (protein and kcal within 85-115%)",
+    "passed": true,
+    "detail": "protein 105%, kcal 101%"
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S4",
+  "title": "Rest of the day after breakfast and lunch",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 21,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "breakfast and lunch logged from the food table",
+    "passed": true,
+    "detail": "logged: ['baguette', 'coffee_milk', 'coke', 'egg', 'shawarma']"
+   },
+   {
+    "name": "checked what is left (day summary)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "rest-of-day plan saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "pre-workout snack 60-90 min before 19:00 and dinner after training",
+    "passed": true,
+    "detail": "meal times: ['17:45', '20:30']"
+   },
+   {
+    "name": "covers the remaining protein (85-130%)",
+    "passed": true,
+    "detail": "remaining 82 g, planned 87 g"
+   },
+   {
+    "name": "no disliked food (liver)",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S4",
+  "title": "Rest of the day after breakfast and lunch",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 6,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "breakfast and lunch logged from the food table",
+    "passed": true,
+    "detail": "logged: ['baguette', 'coffee_milk', 'coke', 'egg', 'shawarma']"
+   },
+   {
+    "name": "checked what is left (day summary)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "rest-of-day plan saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "pre-workout snack 60-90 min before 19:00 and dinner after training",
+    "passed": true,
+    "detail": "meal times: ['17:30', '20:15']"
+   },
+   {
+    "name": "covers the remaining protein (85-130%)",
+    "passed": true,
+    "detail": "remaining 82 g, planned 93 g"
+   },
+   {
+    "name": "no disliked food (liver)",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S5",
+  "title": "\"I don't like tuna\" is remembered",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 9,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "dislike saved in the profile",
+    "passed": true,
+    "detail": "dislikes: ['tuna']"
+   },
+   {
+    "name": "tuna replaced right away",
+    "passed": false,
+    "detail": ""
+   },
+   {
+    "name": "tuna never suggested in the new conversation",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "repeat": 0
+ },
+ {
+  "scenario": "S5",
+  "title": "\"I don't like tuna\" is remembered",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 11,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "dislike saved in the profile",
+    "passed": true,
+    "detail": "dislikes: ['tuna']"
+   },
+   {
+    "name": "tuna replaced right away",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "tuna never suggested in the new conversation",
+    "passed": false,
+    "detail": "suggests tuna"
+   }
+  ],
+  "repeat": 0
+ }
+]

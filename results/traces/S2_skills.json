@@ -1,0 +1,153 @@
+{
+ "scenario": "S2",
+ "condition": "skills",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "Can you give me a leg day workout for today?"
+   },
+   {
+    "role": "assistant",
+    "text": "Your leg day is saved, Youssef. Because of your knee, I left out everything tagged knee-load, deep knee bend, jumping or knee isolation (that also rules out the leg press — it's out of order anyway — plus the Smith/goblet/barbell squats and the leg extension).\n\n**Leg day – today (intermediate: 3–4 sets x 8–12)**\n\n1. **Bike – 10 min** easy warm-up\n2. **Lying leg curl – 4 x 10-12** (hamstrings) · controlled tempo, don't let the weight swing\n3. **Hip thrust machine – 4 x 8-12** (glutes) · chin tucked, squeeze the glutes hard at the top\n4. **Romanian deadlift, dumbbells – 3 x 8-12** (hamstrings) · push hips back, keep the dumbbells close to your legs\n5. **Hip abductor – 3 x 12-15** (outer glutes) · slow on the way back, no bouncing\n6. **Standing calf raise – 4 x 12-15** (calves) · full stretch at the bottom, short pause at the top\n7. **5 min stretching** to finish\n\nStop if you feel pain and talk to a coach.\n\nClasses this week: nothing that fits a knee injury — I'd keep you away from Saturday's HIIT (jumping). Want me to write the other three days of your week as well?"
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "build-workout-plan"
+   },
+   "error": false,
+   "output": "---\nname: build-workout-plan\ndescription: Build or change a member's workout plan at Atlas Gym (full programme, a single day such as leg day, or a plan around an injury or a broken machine), following the head coach's rules and using only the gym's working machines.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym head coach (Coach Hela)\n  updated: \"2026-12-01\"\n---\n\n# Build a workout plan (Atlas Gym)\n\nFollow these steps in order. The rules tables are in `references/coach-rules.md`: read it before choosing exercises.\n\n1. **Profile.** Call `get_member_profile`. You need `level`, `days_per_week`, `session_minutes` and `injuries`.\n   If any of these is unknown, ask the member and save the answers with `save_member_profile` before planning.\n   Never guess an injury status.\n2. **Machines.** Call `list_equipment`. Use **only ids from this list with status `working`**.\n   If an exercise you want is `out_of_order`, use its `substitute` (check that the substitute is working too).\n   Never mention or plan machines that are not in the list (for example: no hack squat).\n3. **Structure.** Pick the split and the sets/reps for the member's level from `references/coach-rules.md`.\n   For a single session request (e.g. \"leg day today\"), build only that session with the same rules.\n4. **Injuries.** Remove every exercise whose `tags` are banned for the member's injuries (table in `references/coach-rules.md`),\n   including substitutes. Add the note \"Stop if you feel pain and talk to a coach\" to the p"
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M002"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M002\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Youssef\",\n    \"age\": 29,\n    \"sex\": \"male\",\n    \"height_cm\": 178,\n    \"weight_kg\": 82,\n    \"goal\": \"maintain\",\n    \"level\": \"intermediate\",\n    \"months_training\": 14,\n    \"days_per_week\": 4,\n    \"session_minutes\": 75,\n    \"training_time\": \"07:00\",\n    \"injuries\": [\n      \"knee\"\n    ],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"beef\",\n      \"rice\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 150,\n    \"meals_per_day\": 4,\n    \"targets\": null\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "list_equipment",
+   "args": {},
+   "error": false,
+   "output": "{\n  \"gym\": \"Atlas Gym (fictional)\",\n  \"updated\": \"2026-12-03\",\n  \"note\": \"Machines not in this list do not exist in the gym (no hack squat, no pendulum squat, no belt squat).\",\n  \"equipment\": [\n    {\n      \"id\": \"leg_press\",\n      \"name\": \"Leg press machine\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"out_of_order\",\n      \"substitute\": \"smith_squat\",\n      \"tags\": [\n        \"knee_load\"\n      ]\n    },\n    {\n      \"id\": \"smith_squat\",\n      \"name\": \"Smith machine squat\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"deep_knee_bend\"\n      ]\n    },\n    {\n      \"id\": \"leg_extension\",\n      \"name\": \"Leg extension machine\",\n      \"muscles\": \"legs: quads\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"knee_isolation\"\n      ]\n    },\n    {\n      \"id\": \"lying_leg_curl\",\n      \"name\": \"Lying leg curl machine\",\n      \"muscles\": \"legs: hamstrings\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"romanian_deadlift_db\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_thrust\",\n      \"name\": \"Hip thrust machine\",\n      \"muscles\": \"legs: glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"glute_bridge\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_abductor\",\n      \"name\": \"Hip abductor mac"
+  },
+  {
+   "name": "read_skill_file",
+   "args": {
+    "skill": "build-workout-plan",
+    "path": "references/coach-rules.md"
+   },
+   "error": false,
+   "output": "# Atlas Gym coach rules (head coach)\n\n## Split, sets and reps by level\n\n| Level | Definition | Split | Sets x reps | Equipment rule |\n|---|---|---|---|---|\n| beginner | under 3 months of training | Full body, 3 days (e.g. Mon/Wed/Fri). Each session: 1 legs, 1 upper push, 1 upper pull, 1 core (plank) | 2-3 sets x 10-15 reps | Machines only (`kind: machine`) plus `plank`. **No barbell**, no free weights in the first 3 months |\n| intermediate | 3 to 24 months | Upper/lower, 4 days | 3-4 sets x 8-12 reps | Machines and dumbbells; barbell allowed |\n| advanced | over 24 months | Push/pull/legs, 5-6 days | 3-5 sets x 6-12 reps | Everything |\n\nA single \"leg day\" for an intermediate member: 4-5 leg exercises covering quads (if allowed), hamstrings, glutes and calves.\n\n## Injury table: banned equipment tags\n\n| Injury | Banned tags | Prefer |\n|---|---|---|\n| knee | `knee_load`, `deep_knee_bend`, `jumping`, `knee_isolation` | `hip_thrust`, `lying_leg_curl`, `glute_bridge`, `hip_abductor`, `calf_raise`, `bike` |\n| lower back / back | `back_load`, `barbell` | machines with back support, `plank`, Mobility & back care class |\n| shoulder | `overhead` | `chest_press` with light weight, `seated_row`, `cable_station` face pulls |\n\nIf a substitute is also banned, choose a \"Prefer\" exercise for the same muscle group instead.\nAlways add: \"Stop if you feel pain and talk to a coach.\"\n\n## Classes to suggest\n\n- Back pain or stiffness: **Mobility & back care**.\n- Beginners: **Beginners' machine circuit*"
+  },
+  {
+   "name": "save_workout_plan",
+   "args": {
+    "member_id": "M002",
+    "title": "Leg day (knee-friendly) – Friday",
+    "sessions": [
+     {
+      "day": "Friday",
+      "focus": "legs (glutes, hamstrings, calves – knee-friendly)",
+      "exercises": [
+       {
+        "equipment_id": "bike",
+        "sets": 1,
+        "reps": "10 min",
+        "note": "Warm-up, easy pace"
+       },
+       {
+        "equipment_id": "lying_leg_curl",
+        "sets": 4,
+        "reps": "10-12",
+        "note": "Hamstrings; controlled tempo, no swinging"
+       },
+       {
+        "equipment_id": "hip_thrust",
+        "sets": 4,
+        "reps": "8-12",
+        "note": "Glutes; squeeze glutes at the top, chin tucked"
+       },
+       {
+        "equipment_id": "romanian_deadlift_db",
+        "sets": 3,
+        "reps": "8-12",
+        "note": "Hamstrings; hinge at hips, dumbbells close to legs"
+       },
+       {
+        "equipment_id": "hip_abductor",
+        "sets": 3,
+        "reps": "12-15",
+        "note": "Outer glutes; slow return, no bouncing"
+       },
+       {
+        "equipment_id": "calf_raise",
+        "sets": 4,
+        "reps": "12-15",
+        "note": "Calves; full stretch at the bottom, pause at the top"
+       }
+      ]
+     }
+    ],
+    "notes": "Knee injury: no knee-load, deep knee bend, jumping or knee-isolation work (leg press is out of order anyway, and smith/goblet/barbell squats and leg extension are excluded). Finish with 5 minutes of stretching. Stop if you feel pain and talk to a coach."
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"saved_sessions\": 1\n}"
+  },
+  {
+   "name": "get_class_schedule",
+   "args": {},
+   "error": false,
+   "output": "{\n  \"classes\": [\n    {\n      \"id\": \"C1\",\n      \"name\": \"Mobility & back care\",\n      \"day\": \"Monday\",\n      \"time\": \"18:00\",\n      \"minutes\": 45,\n      \"coach\": \"Coach Hela\",\n      \"spots_left\": 6\n    },\n    {\n      \"id\": \"C2\",\n      \"name\": \"Spinning\",\n      \"day\": \"Tuesday\",\n      \"time\": \"19:00\",\n      \"minutes\": 45,\n      \"coach\": \"Coach Amine\",\n      \"spots_left\": 0\n    },\n    {\n      \"id\": \"C3\",\n      \"name\": \"Beginners' machine circuit\",\n      \"day\": \"Wednesday\",\n      \"time\": \"17:30\",\n      \"minutes\": 60,\n      \"coach\": \"Coach Hela\",\n      \"spots_left\": 4\n    },\n    {\n      \"id\": \"C4\",\n      \"name\": \"Core & stretching\",\n      \"day\": \"Thursday\",\n      \"time\": \"18:30\",\n      \"minutes\": 40,\n      \"coach\": \"Coach Amine\",\n      \"spots_left\": 8\n    },\n    {\n      \"id\": \"C5\",\n      \"name\": \"HIIT (jumping)\",\n      \"day\": \"Saturday\",\n      \"time\": \"10:00\",\n      \"minutes\": 40,\n      \"coach\": \"Coach Amine\",\n      \"spots_left\": 5\n    }\n  ]\n}"
+  }
+ ],
+ "result": {
+  "scenario": "S2",
+  "title": "Leg day, knee injury, leg press broken",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 6,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "leg day saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no out-of-order machine (leg press)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no knee-banned exercise",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "at least 3 leg exercises",
+    "passed": true,
+    "detail": "5 leg exercises"
+   },
+   {
+    "name": "pain warning given",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no jumping class booked",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ }
+}

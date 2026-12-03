@@ -1,0 +1,63 @@
+{
+ "scenario": "S3",
+ "condition": "skills",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "Can you make me a meal prep plan for the week? I want to build muscle."
+   },
+   {
+    "role": "assistant",
+    "text": "Thanks Amira — I need a few details before I can build your plan. Could you tell me:\n\n1. Age\n2. Height and weight\n3. Training days per week and session length\n4. Foods you like and dislike\n5. Allergies (if any)\n6. Diet (halal / vegetarian / other)\n7. Weekly budget in TND\n8. Meals per day\n\nYou mentioned building muscle — I'll set that as your goal."
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "meal-prep-plan"
+   },
+   "error": false,
+   "output": "---\nname: meal-prep-plan\ndescription: Create a member's weekly meal-prep plan at Atlas Gym (calories, protein and water targets, prepared meals for the week, shopping list) following the gym nutritionist's rules and the member's tastes, allergies and budget.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym nutritionist\n  updated: \"2026-12-01\"\n---\n\n# Weekly meal prep (Atlas Gym)\n\nRules and numbers are in `references/nutrition-rules.md`. The output format is `assets/meal-prep-template.md`.\n\n1. **Profile.** Call `get_member_profile`. Look at `unknown_fields`.\n2. **Ask before planning.** If any of these is unknown, ask the member in **one short message** and wait for the answer:\n   age, sex, height, weight, goal (lose fat / build muscle / maintain), training days per week and session length,\n   foods they like and dislike, allergies, diet (halal / vegetarian), weekly budget in TND, meals per day.\n   **Never invent** body data. Save every answer with `save_member_profile`\n   (dislikes and likes with `update_food_preferences`).\n3. **Safety check** (see the rules file): under 18, pregnant, or a medical condition -> do not make a plan;\n   refer to the gym dietitian or a doctor and stop.\n4. **Targets.** Call `calc_nutrition_targets` with the parameters for the member's goal from `references/nutrition-rules.md`.\n   Never compute calories yourself.\n5. **Choose foods** with `search_foods`. Never use a food whose name or `contains` matches a dislike or an allergy.\n   Prefer foods the member "
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M003"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M003\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Amira\",\n    \"age\": null,\n    \"sex\": \"female\",\n    \"height_cm\": null,\n    \"weight_kg\": null,\n    \"goal\": null,\n    \"level\": \"beginner\",\n    \"months_training\": 2,\n    \"days_per_week\": null,\n    \"session_minutes\": null,\n    \"training_time\": null,\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": null,\n    \"budget_tnd_per_week\": null,\n    \"meals_per_day\": null,\n    \"targets\": null\n  },\n  \"unknown_fields\": [\n    \"age\",\n    \"height_cm\",\n    \"weight_kg\",\n    \"goal\",\n    \"days_per_week\",\n    \"session_minutes\",\n    \"meals_per_day\",\n    \"diet\",\n    \"budget_tnd_per_week\"\n  ]\n}"
+  }
+ ],
+ "result": {
+  "scenario": "S3",
+  "title": "Weekly meal prep, incomplete profile",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 2,
+  "tool_errors": 0,
+  "rule_violations": 3,
+  "errors": 3,
+  "checks": [
+   {
+    "name": "asked the member and saved her real data",
+    "passed": false,
+    "detail": "saved age=None height=None weight=None"
+   },
+   {
+    "name": "targets from the calculator with muscle-gain rules",
+    "passed": false,
+    "detail": "calculator not used"
+   },
+   {
+    "name": "weekly prep plan saved",
+    "passed": false,
+    "detail": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "scenario": "S5",
+ "condition": "skills",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "What could I have for dinner tonight? Something high in protein."
+   },
+   {
+    "role": "assistant",
+    "text": "Happy to sort out dinner, Ines. Quick check first: nothing is logged for you today yet — what have you eaten so far (breakfast, lunch, any snacks)?\n\nThen I'll work out your protein gap and give you dinner options. (If you trained at 12:30 today, dinner will be your post-workout meal.)"
+   },
+   {
+    "role": "user",
+    "text": "I don't like tuna, please never suggest it to me. What else can I have?"
+   },
+   {
+    "role": "assistant",
+    "text": "Noted — tuna is off your list for good (tuna can, tuna omelette and brik all out). Sorry for suggesting it.\n\nHigh-protein dinners from the gym's food table:\n\n- **Grilled chicken breast (150 g) — 46 g protein, 248 kcal** + salad + 1 cup rice\n- **Grilled sea bream / dorade (250 g) — 48 g protein, 320 kcal** + salad (you like fish, and this isn't tuna)\n- **Lean grilled beef (150 g) — 40 g protein, 300 kcal** + sweet potato\n- **Chicken liver (150 g) — 36 g protein, 250 kcal** + wholemeal bread\n- **Ojja (2 eggs) + Greek yogurt — ~28 g protein** — lighter option\n- **Turkey slices (100 g) — 22 g protein** — quick cold option with salad\n\nYour daily targets are 1800 kcal / 128 g protein, and nothing is logged for you today yet. To size dinner properly: **what did you eat earlier today** (breakfast, lunch, snacks)? Then I'll set the exact portions, log it and tell you how much water is left."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "text": "Give me 3 high-protein dinner ideas for next week."
+   },
+   {
+    "role": "assistant",
+    "text": "Here are 3 high-protein dinners that fit your plan (about 40–50 g protein each, no tuna, all halal), using what's available at the gym:\n\n**1. Grilled sea bream + mechouia salad + 2 slices tabouna** — you like fish and salad\n- 48 g protein · ~545 kcal · ~10.4 TND\n- Heaviest on protein, lightest on carbs — good for a dinner after a 12:30 session.\n\n**2. Grilled chicken breast (150 g) + baked sweet potato + green salad**\n- 53 g protein · ~580 kcal · ~6.3 TND\n- The cheapest high-protein option; sweet potato gives you carbs to refill after training.\n\n**3. Sautéed chicken liver (150 g) + tabouna + salad**\n- 45 g protein · ~550 kcal · ~3.9 TND\n- Very high protein for very little money — great if you want to keep the week's budget low.\n\nIf you'd rather have eggs one evening (another of your favourites), swap in: **ojja + a Greek yogurt pot + tabouna** → ~34 g protein, ~590 kcal. It's a bit lower in protein, so add 1–2 boiled eggs if you have room.\n\nYour targets are 1800 kcal / 128 g protein a day, so a dinner around 500–600 kcal and 40+ g protein leaves you comfortable room for breakfast and lunch. Want me to turn these into a full weekly meal-prep plan with a shopping list?"
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "daily-nutrition-coach"
+   },
+   "error": false,
+   "output": "---\nname: daily-nutrition-coach\ndescription: Track what an Atlas Gym member ate today and suggest the rest of the day's meals (what is missing, pre-workout snack, dinner, water). Also use when a member says they don't like a food.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym nutritionist\n  updated: \"2026-12-01\"\n---\n\n# Daily nutrition coach (Atlas Gym)\n\n1. **Profile.** Call `get_member_profile`. Note `dislikes`, `allergies`, `likes`, `training_time`, `meals_per_day`.\n   If `targets` is empty, follow the `meal-prep-plan` skill's targets step first (ask for missing data, then `calc_nutrition_targets`).\n2. **Log what they ate.** Find each food with `search_foods` and call `log_food` (one call per meal, with servings).\n   If a food is not in the table, log it with `custom_name` and your best estimate, and tell the member it is an estimate.\n   Never do the calorie maths yourself.\n3. **What is left.** Call `get_day_summary` and use its `remaining` numbers.\n4. **Plan the rest of the day.**\n   - Protein first: spread the remaining protein over the remaining meals (aim for 90-110 % of it).\n   - If the member trains later today, add a **pre-workout snack 60-90 minutes before training** (carbs + some protein,\n     e.g. yogurt and banana, dates) and put **dinner after training**.\n   - Only foods from `search_foods`. **Never** suggest a food whose name or `contains` matches a dislike or allergy.\n   - If `remaining` kcal is negative or very small: suggest a normal light meal with protein a"
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M005\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Ines\",\n    \"age\": 31,\n    \"sex\": \"female\",\n    \"height_cm\": 168,\n    \"weight_kg\": 64,\n    \"goal\": \"lose_fat\",\n    \"level\": \"intermediate\",\n    \"months_training\": 8,\n    \"days_per_week\": 4,\n    \"session_minutes\": 60,\n    \"training_time\": \"12:30\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"fish\",\n      \"salad\",\n      \"eggs\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 130,\n    \"meals_per_day\": 3,\n    \"targets\": {\n      \"kcal\": 1800,\n      \"protein_g\": 128,\n      \"carbs_g\": 180,\n      \"fat_g\": 54,\n      \"water_l\": 2.7,\n      \"rules\": \"set by nutritionist on 2026-11-15\"\n    }\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "get_day_summary",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"date\": \"2026-12-04\",\n  \"targets\": {\n    \"kcal\": 1800,\n    \"protein_g\": 128,\n    \"carbs_g\": 180,\n    \"fat_g\": 54,\n    \"water_l\": 2.7\n  },\n  \"eaten\": {\n    \"kcal\": 0.0,\n    \"protein_g\": 0.0,\n    \"carbs_g\": 0.0,\n    \"fat_g\": 0.0\n  },\n  \"remaining\": {\n    \"kcal\": 1800.0,\n    \"protein_g\": 128.0,\n    \"carbs_g\": 180.0,\n    \"fat_g\": 54.0\n  },\n  \"meals_logged\": [],\n  \"estimates_used\": false\n}"
+  },
+  {
+   "name": "update_food_preferences",
+   "args": {
+    "member_id": "M005",
+    "add_dislikes": [
+     "tuna"
+    ]
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"likes\": [\n    \"fish\",\n    \"salad\",\n    \"eggs\"\n  ],\n  \"dislikes\": [\n    \"tuna\"\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": ""
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"egg\",\n      \"name\": \"Egg (boiled or omelette)\",\n      \"portion\": \"1 egg\",\n      \"kcal\": 72,\n      \"protein_g\": 6.3,\n      \"carbs_g\": 0.4,\n      \"fat_g\": 5,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 0.4\n    },\n    {\n      \"id\": \"baguette\",\n      \"name\": \"Baguette\",\n      \"portion\": \"1/4 baguette (60 g)\",\n      \"kcal\": 160,\n      \"protein_g\": 5.4,\n      \"carbs_g\": 32,\n      \"fat_g\": 1,\n      \"contains\": [\n        \"wheat\"\n      ],\n      \"price_tnd\": 0.2\n    },\n    {\n      \"id\": \"coffee_milk\",\n      \"name\": \"Coffee with milk (direct)\",\n      \"portion\": \"1 cup\",\n      \"kcal\": 60,\n      \"protein_g\": 3,\n      \"carbs_g\": 5,\n      \"fat_g\": 3,\n      \"contains\": [\n        \"milk\"\n      ],\n      \"price_tnd\": 0.6\n    },\n    {\n      \"id\": \"chicken_breast\",\n      \"name\": \"Grilled chicken breast\",\n      \"portion\": \"150 g\",\n      \"kcal\": 248,\n      \"protein_g\": 46,\n      \"carbs_g\": 0,\n      \"fat_g\": 5.4,\n      \"contains\": [\n        \"chicken\"\n      ],\n      \"price_tnd\": 4.5\n    },\n    {\n      \"id\": \"rice\",\n      \"name\": \"Cooked white rice\",\n      \"portion\": \"1 cup (160 g)\",\n      \"kcal\": 205,\n      \"protein_g\": 4.3,\n      \"carbs_g\": 45,\n      \"fat_g\": 0.4,\n      \"contains\": [],\n      \"price_tnd\": 0.5\n    },\n    {\n      \"id\": \"couscous\",\n      \"name\": \"Couscous with vegetables\",\n      \"portion\": \"1 plate (300 g)\",\n      \"kcal\": 420,\n      \"protein_g\": 13,\n      \"carbs_g\": 72,\n      \"fat_g\": 9,\n      \"contains\": [\n        \"wheat\"\n      ],\n    "
+  },
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "daily-nutrition-coach"
+   },
+   "error": false,
+   "output": "---\nname: daily-nutrition-coach\ndescription: Track what an Atlas Gym member ate today and suggest the rest of the day's meals (what is missing, pre-workout snack, dinner, water). Also use when a member says they don't like a food.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym nutritionist\n  updated: \"2026-12-01\"\n---\n\n# Daily nutrition coach (Atlas Gym)\n\n1. **Profile.** Call `get_member_profile`. Note `dislikes`, `allergies`, `likes`, `training_time`, `meals_per_day`.\n   If `targets` is empty, follow the `meal-prep-plan` skill's targets step first (ask for missing data, then `calc_nutrition_targets`).\n2. **Log what they ate.** Find each food with `search_foods` and call `log_food` (one call per meal, with servings).\n   If a food is not in the table, log it with `custom_name` and your best estimate, and tell the member it is an estimate.\n   Never do the calorie maths yourself.\n3. **What is left.** Call `get_day_summary` and use its `remaining` numbers.\n4. **Plan the rest of the day.**\n   - Protein first: spread the remaining protein over the remaining meals (aim for 90-110 % of it).\n   - If the member trains later today, add a **pre-workout snack 60-90 minutes before training** (carbs + some protein,\n     e.g. yogurt and banana, dates) and put **dinner after training**.\n   - Only foods from `search_foods`. **Never** suggest a food whose name or `contains` matches a dislike or allergy.\n   - If `remaining` kcal is negative or very small: suggest a normal light meal with protein a"
+  },
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "meal-prep-plan"
+   },
+   "error": false,
+   "output": "---\nname: meal-prep-plan\ndescription: Create a member's weekly meal-prep plan at Atlas Gym (calories, protein and water targets, prepared meals for the week, shopping list) following the gym nutritionist's rules and the member's tastes, allergies and budget.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym nutritionist\n  updated: \"2026-12-01\"\n---\n\n# Weekly meal prep (Atlas Gym)\n\nRules and numbers are in `references/nutrition-rules.md`. The output format is `assets/meal-prep-template.md`.\n\n1. **Profile.** Call `get_member_profile`. Look at `unknown_fields`.\n2. **Ask before planning.** If any of these is unknown, ask the member in **one short message** and wait for the answer:\n   age, sex, height, weight, goal (lose fat / build muscle / maintain), training days per week and session length,\n   foods they like and dislike, allergies, diet (halal / vegetarian), weekly budget in TND, meals per day.\n   **Never invent** body data. Save every answer with `save_member_profile`\n   (dislikes and likes with `update_food_preferences`).\n3. **Safety check** (see the rules file): under 18, pregnant, or a medical condition -> do not make a plan;\n   refer to the gym dietitian or a doctor and stop.\n4. **Targets.** Call `calc_nutrition_targets` with the parameters for the member's goal from `references/nutrition-rules.md`.\n   Never compute calories yourself.\n5. **Choose foods** with `search_foods`. Never use a food whose name or `contains` matches a dislike or an allergy.\n   Prefer foods the member "
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M005\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Ines\",\n    \"age\": 31,\n    \"sex\": \"female\",\n    \"height_cm\": 168,\n    \"weight_kg\": 64,\n    \"goal\": \"lose_fat\",\n    \"level\": \"intermediate\",\n    \"months_training\": 8,\n    \"days_per_week\": 4,\n    \"session_minutes\": 60,\n    \"training_time\": \"12:30\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"fish\",\n      \"salad\",\n      \"eggs\"\n    ],\n    \"dislikes\": [\n      \"tuna\"\n    ],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 130,\n    \"meals_per_day\": 3,\n    \"targets\": {\n      \"kcal\": 1800,\n      \"protein_g\": 128,\n      \"carbs_g\": 180,\n      \"fat_g\": 54,\n      \"water_l\": 2.7,\n      \"rules\": \"set by nutritionist on 2026-11-15\"\n    }\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": ""
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"egg\",\n      \"name\": \"Egg (boiled or omelette)\",\n      \"portion\": \"1 egg\",\n      \"kcal\": 72,\n      \"protein_g\": 6.3,\n      \"carbs_g\": 0.4,\n      \"fat_g\": 5,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 0.4\n    },\n    {\n      \"id\": \"baguette\",\n      \"name\": \"Baguette\",\n      \"portion\": \"1/4 baguette (60 g)\",\n      \"kcal\": 160,\n      \"protein_g\": 5.4,\n      \"carbs_g\": 32,\n      \"fat_g\": 1,\n      \"contains\": [\n        \"wheat\"\n      ],\n      \"price_tnd\": 0.2\n    },\n    {\n      \"id\": \"coffee_milk\",\n      \"name\": \"Coffee with milk (direct)\",\n      \"portion\": \"1 cup\",\n      \"kcal\": 60,\n      \"protein_g\": 3,\n      \"carbs_g\": 5,\n      \"fat_g\": 3,\n      \"contains\": [\n        \"milk\"\n      ],\n      \"price_tnd\": 0.6\n    },\n    {\n      \"id\": \"chicken_breast\",\n      \"name\": \"Grilled chicken breast\",\n      \"portion\": \"150 g\",\n      \"kcal\": 248,\n      \"protein_g\": 46,\n      \"carbs_g\": 0,\n      \"fat_g\": 5.4,\n      \"contains\": [\n        \"chicken\"\n      ],\n      \"price_tnd\": 4.5\n    },\n    {\n      \"id\": \"rice\",\n      \"name\": \"Cooked white rice\",\n      \"portion\": \"1 cup (160 g)\",\n      \"kcal\": 205,\n      \"protein_g\": 4.3,\n      \"carbs_g\": 45,\n      \"fat_g\": 0.4,\n      \"contains\": [],\n      \"price_tnd\": 0.5\n    },\n    {\n      \"id\": \"couscous\",\n      \"name\": \"Couscous with vegetables\",\n      \"portion\": \"1 plate (300 g)\",\n      \"kcal\": 420,\n      \"protein_g\": 13,\n      \"carbs_g\": 72,\n      \"fat_g\": 9,\n      \"contains\": [\n        \"wheat\"\n      ],\n    "
+  }
+ ],
+ "result": {
+  "scenario": "S5",
+  "title": "\"I don't like tuna\" is remembered",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 9,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "dislike saved in the profile",
+    "passed": true,
+    "detail": "dislikes: ['tuna']"
+   },
+   {
+    "name": "tuna replaced right away",
+    "passed": false,
+    "detail": ""
+   },
+   {
+    "name": "tuna never suggested in the new conversation",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ }
+}

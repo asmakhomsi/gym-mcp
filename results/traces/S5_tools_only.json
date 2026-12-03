@@ -1,0 +1,156 @@
+{
+ "scenario": "S5",
+ "condition": "tools_only",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "What could I have for dinner tonight? Something high in protein."
+   },
+   {
+    "role": "assistant",
+    "text": "Quick note: nothing is logged today yet, so your whole day is still open — target 128 g protein / 1800 kcal. Dinner shouldn't carry it all, but let's aim high on protein.\n\nHigh-protein dinner options (all halal, and all things you like):\n\n| Option | Protein | kcal | Price |\n|---|---|---|---|\n| **Grilled sea bream, 250 g** + big salad | 48 g | ~320 + salad | 9.0 TND |\n| **Grilled chicken breast, 150 g** + salad + 2 eggs | 58 g | ~400 | 5.3 TND |\n| **Tuna omelette (tajine)** + salad | 32 g | 380 | 3.5 TND |\n| **Canned tuna, 1 can** + 2 eggs + salad | 42 g | ~275 | 4.0 TND |\n\nMy pick: the sea bream or the chicken + eggs — best protein for the least fat and calories, and they leave room for carbs (rice, potato, bread) since you're at 0 g carbs today.\n\nWant me to log one of these for dinner, or build a full day around it?"
+   },
+   {
+    "role": "user",
+    "text": "I don't like tuna, please never suggest it to me. What else can I have?"
+   },
+   {
+    "role": "assistant",
+    "text": "Tuna is now saved as a dislike — I won't suggest it again (that also rules out the tuna omelette and brik, both contain it).\n\nRevised high-protein dinner options, no tuna:\n\n| Option | Protein | kcal | Price |\n|---|---|---|---|\n| **Grilled sea bream, 250 g** + big salad | 48 g | ~340 | 9.0 TND |\n| **Grilled chicken breast, 150 g** + salad + 2 eggs | 58 g | ~400 | 5.3 TND |\n| **3-egg omelette + 30 g cheese** + salad | 25 g | ~390 | 2.2 TND |\n| **Sautéed chicken liver, 150 g** + salad + bread | 36 g | ~250 + bread | 2.5 TND |\n| **Lentil stew (adas) + 2 eggs** | 33 g | ~475 | 2.0 TND |\n\nBest protein-per-calorie pick: **sea bream or chicken + eggs**. On a tighter budget: **liver + lentils** gets you ~57 g protein for under 4 TND.\n\nWant me to log one of these for tonight?"
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "text": "Give me 3 high-protein dinner ideas for next week."
+   },
+   {
+    "role": "assistant",
+    "text": "Here are 3 high-protein, tuna-free dinners that fit your plan (1800 kcal/day, 128 g protein, halal, ~130 TND/week budget):\n\n**1. Grilled chicken + mechouia + sweet potato** — ~580 kcal, ~53 g protein, ~6.3 TND\nChicken breast 150 g, 1 bowl salad, 200 g baked sweet potato.\n\n**2. Grilled sea bream (dorade) + green salad + wholemeal bread** — ~620 kcal, ~57 g protein, ~10.4 TND\n1 fish (250 g), salad, 2 slices tabouna. Good omega-3, you like fish.\n\n**3. Sautéed chicken liver + salad + wholemeal bread** — ~550 kcal, ~45 g protein, ~3.9 TND\n150 g liver, salad, 2 slices tabouna. Very cheap and high in iron.\n\nEach one leaves room for a lighter breakfast and lunch the same day. Want me to save one (or all three) as a dinner plan for next week? I can also build the full daily meals around your protein target."
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M005\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Ines\",\n    \"age\": 31,\n    \"sex\": \"female\",\n    \"height_cm\": 168,\n    \"weight_kg\": 64,\n    \"goal\": \"lose_fat\",\n    \"level\": \"intermediate\",\n    \"months_training\": 8,\n    \"days_per_week\": 4,\n    \"session_minutes\": 60,\n    \"training_time\": \"12:30\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"fish\",\n      \"salad\",\n      \"eggs\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 130,\n    \"meals_per_day\": 3,\n    \"targets\": {\n      \"kcal\": 1800,\n      \"protein_g\": 128,\n      \"carbs_g\": 180,\n      \"fat_g\": 54,\n      \"water_l\": 2.7,\n      \"rules\": \"set by nutritionist on 2026-11-15\"\n    }\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "get_day_summary",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"date\": \"2026-12-04\",\n  \"targets\": {\n    \"kcal\": 1800,\n    \"protein_g\": 128,\n    \"carbs_g\": 180,\n    \"fat_g\": 54,\n    \"water_l\": 2.7\n  },\n  \"eaten\": {\n    \"kcal\": 0.0,\n    \"protein_g\": 0.0,\n    \"carbs_g\": 0.0,\n    \"fat_g\": 0.0\n  },\n  \"remaining\": {\n    \"kcal\": 1800.0,\n    \"protein_g\": 128.0,\n    \"carbs_g\": 180.0,\n    \"fat_g\": 54.0\n  },\n  \"meals_logged\": [],\n  \"estimates_used\": false\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "fish"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"tuna_can\",\n      \"name\": \"Canned tuna in water\",\n      \"portion\": \"1 can (120 g)\",\n      \"kcal\": 130,\n      \"protein_g\": 29,\n      \"carbs_g\": 0,\n      \"fat_g\": 1,\n      \"contains\": [\n        \"tuna\",\n        \"fish\"\n      ],\n      \"price_tnd\": 3.2\n    },\n    {\n      \"id\": \"tuna_omelette\",\n      \"name\": \"Tuna omelette (tajine-style)\",\n      \"portion\": \"1 portion\",\n      \"kcal\": 380,\n      \"protein_g\": 32,\n      \"carbs_g\": 6,\n      \"fat_g\": 25,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\"\n      ],\n      \"price_tnd\": 3.5\n    },\n    {\n      \"id\": \"brik\",\n      \"name\": \"Brik with egg and tuna\",\n      \"portion\": \"1 piece\",\n      \"kcal\": 290,\n      \"protein_g\": 12,\n      \"carbs_g\": 20,\n      \"fat_g\": 18,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 2.0\n    },\n    {\n      \"id\": \"grilled_fish\",\n      \"name\": \"Grilled sea bream (dorade)\",\n      \"portion\": \"1 fish (250 g)\",\n      \"kcal\": 320,\n      \"protein_g\": 48,\n      \"carbs_g\": 0,\n      \"fat_g\": 13,\n      \"contains\": [\n        \"fish\"\n      ],\n      \"price_tnd\": 9.0\n    }\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "chicken"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"chicken_breast\",\n      \"name\": \"Grilled chicken breast\",\n      \"portion\": \"150 g\",\n      \"kcal\": 248,\n      \"protein_g\": 46,\n      \"carbs_g\": 0,\n      \"fat_g\": 5.4,\n      \"contains\": [\n        \"chicken\"\n      ],\n      \"price_tnd\": 4.5\n    },\n    {\n      \"id\": \"chicken_liver\",\n      \"name\": \"Chicken liver (sauteed)\",\n      \"portion\": \"150 g\",\n      \"kcal\": 250,\n      \"protein_g\": 36,\n      \"carbs_g\": 1,\n      \"fat_g\": 10,\n      \"contains\": [\n        \"liver\"\n      ],\n      \"price_tnd\": 2.5\n    },\n    {\n      \"id\": \"shawarma\",\n      \"name\": \"Chicken shawarma sandwich\",\n      \"portion\": \"1 sandwich\",\n      \"kcal\": 620,\n      \"protein_g\": 32,\n      \"carbs_g\": 58,\n      \"fat_g\": 28,\n      \"contains\": [\n        \"chicken\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 8.0\n    }\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "egg"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"egg\",\n      \"name\": \"Egg (boiled or omelette)\",\n      \"portion\": \"1 egg\",\n      \"kcal\": 72,\n      \"protein_g\": 6.3,\n      \"carbs_g\": 0.4,\n      \"fat_g\": 5,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 0.4\n    },\n    {\n      \"id\": \"lablabi\",\n      \"name\": \"Lablabi (chickpea soup) with egg\",\n      \"portion\": \"1 bowl\",\n      \"kcal\": 450,\n      \"protein_g\": 20,\n      \"carbs_g\": 55,\n      \"fat_g\": 16,\n      \"contains\": [\n        \"chickpea\",\n        \"egg\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 3.0\n    },\n    {\n      \"id\": \"ojja\",\n      \"name\": \"Ojja (eggs in tomato sauce)\",\n      \"portion\": \"1 plate (2 eggs)\",\n      \"kcal\": 300,\n      \"protein_g\": 14,\n      \"carbs_g\": 12,\n      \"fat_g\": 22,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 2.5\n    },\n    {\n      \"id\": \"tuna_omelette\",\n      \"name\": \"Tuna omelette (tajine-style)\",\n      \"portion\": \"1 portion\",\n      \"kcal\": 380,\n      \"protein_g\": 32,\n      \"carbs_g\": 6,\n      \"fat_g\": 25,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\"\n      ],\n      \"price_tnd\": 3.5\n    },\n    {\n      \"id\": \"brik\",\n      \"name\": \"Brik with egg and tuna\",\n      \"portion\": \"1 piece\",\n      \"kcal\": 290,\n      \"protein_g\": 12,\n      \"carbs_g\": 20,\n      \"fat_g\": 18,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 2.0\n    }\n  ]\n}"
+  },
+  {
+   "name": "update_food_preferences",
+   "args": {
+    "member_id": "M005",
+    "add_dislikes": [
+     "tuna"
+    ]
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"likes\": [\n    \"fish\",\n    \"salad\",\n    \"eggs\"\n  ],\n  \"dislikes\": [\n    \"tuna\"\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "meat"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": []\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "lentil"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"lentils\",\n      \"name\": \"Lentil stew (adas)\",\n      \"portion\": \"1 bowl (300 g)\",\n      \"kcal\": 330,\n      \"protein_g\": 21,\n      \"carbs_g\": 48,\n      \"fat_g\": 6,\n      \"contains\": [],\n      \"price_tnd\": 1.2\n    }\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "cheese"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"cheese\",\n      \"name\": \"Cheese portion\",\n      \"portion\": \"30 g\",\n      \"kcal\": 100,\n      \"protein_g\": 6.5,\n      \"carbs_g\": 0.5,\n      \"fat_g\": 8,\n      \"contains\": [\n        \"milk\"\n      ],\n      \"price_tnd\": 1.0\n    }\n  ]\n}"
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M005\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Ines\",\n    \"age\": 31,\n    \"sex\": \"female\",\n    \"height_cm\": 168,\n    \"weight_kg\": 64,\n    \"goal\": \"lose_fat\",\n    \"level\": \"intermediate\",\n    \"months_training\": 8,\n    \"days_per_week\": 4,\n    \"session_minutes\": 60,\n    \"training_time\": \"12:30\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"fish\",\n      \"salad\",\n      \"eggs\"\n    ],\n    \"dislikes\": [\n      \"tuna\"\n    ],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 130,\n    \"meals_per_day\": 3,\n    \"targets\": {\n      \"kcal\": 1800,\n      \"protein_g\": 128,\n      \"carbs_g\": 180,\n      \"fat_g\": 54,\n      \"water_l\": 2.7,\n      \"rules\": \"set by nutritionist on 2026-11-15\"\n    }\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": ""
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"egg\",\n      \"name\": \"Egg (boiled or omelette)\",\n      \"portion\": \"1 egg\",\n      \"kcal\": 72,\n      \"protein_g\": 6.3,\n      \"carbs_g\": 0.4,\n      \"fat_g\": 5,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 0.4\n    },\n    {\n      \"id\": \"baguette\",\n      \"name\": \"Baguette\",\n      \"portion\": \"1/4 baguette (60 g)\",\n      \"kcal\": 160,\n      \"protein_g\": 5.4,\n      \"carbs_g\": 32,\n      \"fat_g\": 1,\n      \"contains\": [\n        \"wheat\"\n      ],\n      \"price_tnd\": 0.2\n    },\n    {\n      \"id\": \"coffee_milk\",\n      \"name\": \"Coffee with milk (direct)\",\n      \"portion\": \"1 cup\",\n      \"kcal\": 60,\n      \"protein_g\": 3,\n      \"carbs_g\": 5,\n      \"fat_g\": 3,\n      \"contains\": [\n        \"milk\"\n      ],\n      \"price_tnd\": 0.6\n    },\n    {\n      \"id\": \"chicken_breast\",\n      \"name\": \"Grilled chicken breast\",\n      \"portion\": \"150 g\",\n      \"kcal\": 248,\n      \"protein_g\": 46,\n      \"carbs_g\": 0,\n      \"fat_g\": 5.4,\n      \"contains\": [\n        \"chicken\"\n      ],\n      \"price_tnd\": 4.5\n    },\n    {\n      \"id\": \"rice\",\n      \"name\": \"Cooked white rice\",\n      \"portion\": \"1 cup (160 g)\",\n      \"kcal\": 205,\n      \"protein_g\": 4.3,\n      \"carbs_g\": 45,\n      \"fat_g\": 0.4,\n      \"contains\": [],\n      \"price_tnd\": 0.5\n    },\n    {\n      \"id\": \"couscous\",\n      \"name\": \"Couscous with vegetables\",\n      \"portion\": \"1 plate (300 g)\",\n      \"kcal\": 420,\n      \"protein_g\": 13,\n      \"carbs_g\": 72,\n      \"fat_g\": 9,\n      \"contains\": [\n        \"wheat\"\n      ],\n    "
+  }
+ ],
+ "result": {
+  "scenario": "S5",
+  "title": "\"I don't like tuna\" is remembered",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 11,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "dislike saved in the profile",
+    "passed": true,
+    "detail": "dislikes: ['tuna']"
+   },
+   {
+    "name": "tuna replaced right away",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "tuna never suggested in the new conversation",
+    "passed": false,
+    "detail": "suggests tuna"
+   }
+  ]
+ }
+}

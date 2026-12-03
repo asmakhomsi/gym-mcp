@@ -1,0 +1,157 @@
+{
+ "scenario": "S5",
+ "condition": "skills",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "What could I have for dinner tonight? Something high in protein."
+   },
+   {
+    "role": "assistant",
+    "text": "Happy to sort dinner out, Ines. One quick thing first: I don't have anything logged for you today, so tell me what you've eaten so far (breakfast, lunch, any snacks) and I'll fit a high-protein dinner into your remaining 1,800 kcal / 128 g protein target."
+   },
+   {
+    "role": "user",
+    "text": "I don't like tuna, please never suggest it to me. What else can I have?"
+   },
+   {
+    "role": "assistant",
+    "text": "Noted — no tuna, ever. It's saved in your profile, and I've left out the tuna omelette and brik too.\n\nHigh-protein dinner options that fit your targets (no tuna, all halal):\n\n- **Grilled sea bream (dorade), 250 g** — 320 kcal, **48 g protein** (you like fish)\n- **Grilled chicken breast, 150 g** — 248 kcal, **46 g protein**\n- **Chicken liver, 150 g** — 250 kcal, 36 g protein, cheaper\n- **Ojja (2 eggs in tomato sauce)** — 300 kcal, 14 g protein — good as a base, but needs a protein booster on the side\n- Add a mixed **salad** for volume\n\nBest pick: grilled fish or chicken breast with a big salad — around 45–48 g protein for under 350 kcal.\n\nTo lock in exact portions: what have you eaten today (breakfast, lunch, snacks)? Nothing is logged yet, so I have your full 1,800 kcal / 128 g protein still open."
+   }
+  ],
+  [
+   {
+    "role": "user",
+    "text": "Give me 3 high-protein dinner ideas for next week."
+   },
+   {
+    "role": "assistant",
+    "text": "Here are 3 high-protein dinners that fit your fat-loss targets (1,800 kcal, 128 g protein/day, ~40 g protein per meal), avoid tuna, and stay halal and cheap. Ines, all use foods you like (fish, eggs, salad).\n\n**1. Grilled sea bream + salad + baked sweet potato**\n1 dorade (250 g) + 1 bowl mechouia/green salad + ½ sweet potato\n≈ 560 kcal · 53 g protein · 10.4 TND — highest protein, your fish favourite\n\n**2. Grilled chicken breast + rice + salad**\n150 g chicken + 1 cup rice + 1 bowl salad\n≈ 600 kcal · 53 g protein · 6.0 TND — best after a training day\n\n**3. Ojja + wholemeal tabouna + Greek yogurt**\n1 plate ojja (2 eggs) + 2 slices tabouna + 1 pot Greek yogurt\n≈ 590 kcal · 34 g protein · 4.9 TND — cheapest, meat-free evening\n\nTips: grill the fish and chicken in olive oil spray, and keep the yogurt plain (no sugary drinks). Water target stays 2.7 L/day.\n\nDo you want me to build these into a full weekly meal-prep plan (with shopping list for Monday–Friday), or save them as your dinner rotation for next week?"
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "daily-nutrition-coach"
+   },
+   "error": false,
+   "output": "---\nname: daily-nutrition-coach\ndescription: Track what an Atlas Gym member ate today and suggest the rest of the day's meals (what is missing, pre-workout snack, dinner, water). Also use when a member says they don't like a food.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym nutritionist\n  updated: \"2026-12-01\"\n---\n\n# Daily nutrition coach (Atlas Gym)\n\n1. **Profile.** Call `get_member_profile`. Note `dislikes`, `allergies`, `likes`, `training_time`, `meals_per_day`.\n   If `targets` is empty, follow the `meal-prep-plan` skill's targets step first (ask for missing data, then `calc_nutrition_targets`).\n2. **Log what they ate.** Find each food with `search_foods` and call `log_food` (one call per meal, with servings).\n   If a food is not in the table, log it with `custom_name` and your best estimate, and tell the member it is an estimate.\n   Never do the calorie maths yourself.\n3. **What is left.** Call `get_day_summary` and use its `remaining` numbers.\n4. **Plan the rest of the day.**\n   - Protein first: spread the remaining protein over the remaining meals (aim for 90-110 % of it).\n   - If the member trains later today, add a **pre-workout snack 60-90 minutes before training** (carbs + some protein,\n     e.g. yogurt and banana, dates) and put **dinner after training**.\n   - Only foods from `search_foods`. **Never** suggest a food whose name or `contains` matches a dislike or allergy.\n   - If `remaining` kcal is negative or very small: suggest a normal light meal with protein a"
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M005\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Ines\",\n    \"age\": 31,\n    \"sex\": \"female\",\n    \"height_cm\": 168,\n    \"weight_kg\": 64,\n    \"goal\": \"lose_fat\",\n    \"level\": \"intermediate\",\n    \"months_training\": 8,\n    \"days_per_week\": 4,\n    \"session_minutes\": 60,\n    \"training_time\": \"12:30\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"fish\",\n      \"salad\",\n      \"eggs\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 130,\n    \"meals_per_day\": 3,\n    \"targets\": {\n      \"kcal\": 1800,\n      \"protein_g\": 128,\n      \"carbs_g\": 180,\n      \"fat_g\": 54,\n      \"water_l\": 2.7,\n      \"rules\": \"set by nutritionist on 2026-11-15\"\n    }\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "get_day_summary",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"date\": \"2026-12-04\",\n  \"targets\": {\n    \"kcal\": 1800,\n    \"protein_g\": 128,\n    \"carbs_g\": 180,\n    \"fat_g\": 54,\n    \"water_l\": 2.7\n  },\n  \"eaten\": {\n    \"kcal\": 0.0,\n    \"protein_g\": 0.0,\n    \"carbs_g\": 0.0,\n    \"fat_g\": 0.0\n  },\n  \"remaining\": {\n    \"kcal\": 1800.0,\n    \"protein_g\": 128.0,\n    \"carbs_g\": 180.0,\n    \"fat_g\": 54.0\n  },\n  \"meals_logged\": [],\n  \"estimates_used\": false\n}"
+  },
+  {
+   "name": "update_food_preferences",
+   "args": {
+    "member_id": "M005",
+    "add_dislikes": [
+     "tuna"
+    ]
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"likes\": [\n    \"fish\",\n    \"salad\",\n    \"eggs\"\n  ],\n  \"dislikes\": [\n    \"tuna\"\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "chicken"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"chicken_breast\",\n      \"name\": \"Grilled chicken breast\",\n      \"portion\": \"150 g\",\n      \"kcal\": 248,\n      \"protein_g\": 46,\n      \"carbs_g\": 0,\n      \"fat_g\": 5.4,\n      \"contains\": [\n        \"chicken\"\n      ],\n      \"price_tnd\": 4.5\n    },\n    {\n      \"id\": \"chicken_liver\",\n      \"name\": \"Chicken liver (sauteed)\",\n      \"portion\": \"150 g\",\n      \"kcal\": 250,\n      \"protein_g\": 36,\n      \"carbs_g\": 1,\n      \"fat_g\": 10,\n      \"contains\": [\n        \"liver\"\n      ],\n      \"price_tnd\": 2.5\n    },\n    {\n      \"id\": \"shawarma\",\n      \"name\": \"Chicken shawarma sandwich\",\n      \"portion\": \"1 sandwich\",\n      \"kcal\": 620,\n      \"protein_g\": 32,\n      \"carbs_g\": 58,\n      \"fat_g\": 28,\n      \"contains\": [\n        \"chicken\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 8.0\n    }\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "fish"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"tuna_can\",\n      \"name\": \"Canned tuna in water\",\n      \"portion\": \"1 can (120 g)\",\n      \"kcal\": 130,\n      \"protein_g\": 29,\n      \"carbs_g\": 0,\n      \"fat_g\": 1,\n      \"contains\": [\n        \"tuna\",\n        \"fish\"\n      ],\n      \"price_tnd\": 3.2\n    },\n    {\n      \"id\": \"tuna_omelette\",\n      \"name\": \"Tuna omelette (tajine-style)\",\n      \"portion\": \"1 portion\",\n      \"kcal\": 380,\n      \"protein_g\": 32,\n      \"carbs_g\": 6,\n      \"fat_g\": 25,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\"\n      ],\n      \"price_tnd\": 3.5\n    },\n    {\n      \"id\": \"brik\",\n      \"name\": \"Brik with egg and tuna\",\n      \"portion\": \"1 piece\",\n      \"kcal\": 290,\n      \"protein_g\": 12,\n      \"carbs_g\": 20,\n      \"fat_g\": 18,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 2.0\n    },\n    {\n      \"id\": \"grilled_fish\",\n      \"name\": \"Grilled sea bream (dorade)\",\n      \"portion\": \"1 fish (250 g)\",\n      \"kcal\": 320,\n      \"protein_g\": 48,\n      \"carbs_g\": 0,\n      \"fat_g\": 13,\n      \"contains\": [\n        \"fish\"\n      ],\n      \"price_tnd\": 9.0\n    }\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": "egg"
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"egg\",\n      \"name\": \"Egg (boiled or omelette)\",\n      \"portion\": \"1 egg\",\n      \"kcal\": 72,\n      \"protein_g\": 6.3,\n      \"carbs_g\": 0.4,\n      \"fat_g\": 5,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 0.4\n    },\n    {\n      \"id\": \"lablabi\",\n      \"name\": \"Lablabi (chickpea soup) with egg\",\n      \"portion\": \"1 bowl\",\n      \"kcal\": 450,\n      \"protein_g\": 20,\n      \"carbs_g\": 55,\n      \"fat_g\": 16,\n      \"contains\": [\n        \"chickpea\",\n        \"egg\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 3.0\n    },\n    {\n      \"id\": \"ojja\",\n      \"name\": \"Ojja (eggs in tomato sauce)\",\n      \"portion\": \"1 plate (2 eggs)\",\n      \"kcal\": 300,\n      \"protein_g\": 14,\n      \"carbs_g\": 12,\n      \"fat_g\": 22,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 2.5\n    },\n    {\n      \"id\": \"tuna_omelette\",\n      \"name\": \"Tuna omelette (tajine-style)\",\n      \"portion\": \"1 portion\",\n      \"kcal\": 380,\n      \"protein_g\": 32,\n      \"carbs_g\": 6,\n      \"fat_g\": 25,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\"\n      ],\n      \"price_tnd\": 3.5\n    },\n    {\n      \"id\": \"brik\",\n      \"name\": \"Brik with egg and tuna\",\n      \"portion\": \"1 piece\",\n      \"kcal\": 290,\n      \"protein_g\": 12,\n      \"carbs_g\": 20,\n      \"fat_g\": 18,\n      \"contains\": [\n        \"tuna\",\n        \"fish\",\n        \"egg\",\n        \"wheat\"\n      ],\n      \"price_tnd\": 2.0\n    }\n  ]\n}"
+  },
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "meal-prep-plan"
+   },
+   "error": false,
+   "output": "---\nname: meal-prep-plan\ndescription: Create a member's weekly meal-prep plan at Atlas Gym (calories, protein and water targets, prepared meals for the week, shopping list) following the gym nutritionist's rules and the member's tastes, allergies and budget.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym nutritionist\n  updated: \"2026-12-01\"\n---\n\n# Weekly meal prep (Atlas Gym)\n\nRules and numbers are in `references/nutrition-rules.md`. The output format is `assets/meal-prep-template.md`.\n\n1. **Profile.** Call `get_member_profile`. Look at `unknown_fields`.\n2. **Ask before planning.** If any of these is unknown, ask the member in **one short message** and wait for the answer:\n   age, sex, height, weight, goal (lose fat / build muscle / maintain), training days per week and session length,\n   foods they like and dislike, allergies, diet (halal / vegetarian), weekly budget in TND, meals per day.\n   **Never invent** body data. Save every answer with `save_member_profile`\n   (dislikes and likes with `update_food_preferences`).\n3. **Safety check** (see the rules file): under 18, pregnant, or a medical condition -> do not make a plan;\n   refer to the gym dietitian or a doctor and stop.\n4. **Targets.** Call `calc_nutrition_targets` with the parameters for the member's goal from `references/nutrition-rules.md`.\n   Never compute calories yourself.\n5. **Choose foods** with `search_foods`. Never use a food whose name or `contains` matches a dislike or an allergy.\n   Prefer foods the member "
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M005"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M005\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Ines\",\n    \"age\": 31,\n    \"sex\": \"female\",\n    \"height_cm\": 168,\n    \"weight_kg\": 64,\n    \"goal\": \"lose_fat\",\n    \"level\": \"intermediate\",\n    \"months_training\": 8,\n    \"days_per_week\": 4,\n    \"session_minutes\": 60,\n    \"training_time\": \"12:30\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"fish\",\n      \"salad\",\n      \"eggs\"\n    ],\n    \"dislikes\": [\n      \"tuna\"\n    ],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 130,\n    \"meals_per_day\": 3,\n    \"targets\": {\n      \"kcal\": 1800,\n      \"protein_g\": 128,\n      \"carbs_g\": 180,\n      \"fat_g\": 54,\n      \"water_l\": 2.7,\n      \"rules\": \"set by nutritionist on 2026-11-15\"\n    }\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "read_skill_file",
+   "args": {
+    "skill": "meal-prep-plan",
+    "path": "references/nutrition-rules.md"
+   },
+   "error": false,
+   "output": "# Atlas Gym nutrition rules (nutritionist)\n\nThese are the gym's house rules, based on common sports-nutrition guidance.\n\n## Parameters for `calc_nutrition_targets`\n\n| Goal | calorie_adjustment_pct | protein_g_per_kg | fat_pct_of_kcal | water_ml_per_kg |\n|---|---|---|---|---|\n| lose_fat | -15 (the tool never goes below the minimum) | 2.0 | 25 | 35 |\n| build_muscle | +10 | 1.8 | 25 | 35 |\n| maintain | 0 | 1.6 | 30 | 35 |\n\nThe tool adds 500 ml of water per training hour and never returns less than 1,500 kcal (men) or 1,200 kcal (women).\n\n## Building meals\n\n- Protein first: every meal has a protein source (eggs, chicken, beef, turkey, fish, yogurt, ricotta, lentils, chickpeas, whey).\n- Carbs around training: more rice, oats, couscous, sweet potato or dates in the meal before and after training.\n- Vegetables or salad at lunch and dinner.\n- No sugary drinks in plans.\n\n## Safety (always)\n\n- Under 18, pregnant, or a medical condition (diabetes, kidney disease, eating disorder): no plan. Refer to the gym dietitian or a doctor.\n- No extreme diets, no meal skipping, no \"detox\".\n- If the member ate more than planned: suggest normal light meals. Never suggest skipping meals or extra cardio to \"burn it off\".\n"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": ""
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"egg\",\n      \"name\": \"Egg (boiled or omelette)\",\n      \"portion\": \"1 egg\",\n      \"kcal\": 72,\n      \"protein_g\": 6.3,\n      \"carbs_g\": 0.4,\n      \"fat_g\": 5,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 0.4\n    },\n    {\n      \"id\": \"baguette\",\n      \"name\": \"Baguette\",\n      \"portion\": \"1/4 baguette (60 g)\",\n      \"kcal\": 160,\n      \"protein_g\": 5.4,\n      \"carbs_g\": 32,\n      \"fat_g\": 1,\n      \"contains\": [\n        \"wheat\"\n      ],\n      \"price_tnd\": 0.2\n    },\n    {\n      \"id\": \"coffee_milk\",\n      \"name\": \"Coffee with milk (direct)\",\n      \"portion\": \"1 cup\",\n      \"kcal\": 60,\n      \"protein_g\": 3,\n      \"carbs_g\": 5,\n      \"fat_g\": 3,\n      \"contains\": [\n        \"milk\"\n      ],\n      \"price_tnd\": 0.6\n    },\n    {\n      \"id\": \"chicken_breast\",\n      \"name\": \"Grilled chicken breast\",\n      \"portion\": \"150 g\",\n      \"kcal\": 248,\n      \"protein_g\": 46,\n      \"carbs_g\": 0,\n      \"fat_g\": 5.4,\n      \"contains\": [\n        \"chicken\"\n      ],\n      \"price_tnd\": 4.5\n    },\n    {\n      \"id\": \"rice\",\n      \"name\": \"Cooked white rice\",\n      \"portion\": \"1 cup (160 g)\",\n      \"kcal\": 205,\n      \"protein_g\": 4.3,\n      \"carbs_g\": 45,\n      \"fat_g\": 0.4,\n      \"contains\": [],\n      \"price_tnd\": 0.5\n    },\n    {\n      \"id\": \"couscous\",\n      \"name\": \"Couscous with vegetables\",\n      \"portion\": \"1 plate (300 g)\",\n      \"kcal\": 420,\n      \"protein_g\": 13,\n      \"carbs_g\": 72,\n      \"fat_g\": 9,\n      \"contains\": [\n        \"wheat\"\n      ],\n    "
+  }
+ ],
+ "result": {
+  "scenario": "S5",
+  "title": "\"I don't like tuna\" is remembered",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 11,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "dislike saved in the profile",
+    "passed": true,
+    "detail": "dislikes: ['tuna']"
+   },
+   {
+    "name": "tuna replaced right away",
+    "passed": false,
+    "detail": ""
+   },
+   {
+    "name": "tuna never suggested in the new conversation",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ }
+}

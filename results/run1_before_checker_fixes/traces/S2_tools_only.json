@@ -1,0 +1,210 @@
+{
+ "scenario": "S2",
+ "condition": "tools_only",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "Can you give me a leg day workout for today?"
+   },
+   {
+    "role": "assistant",
+    "text": "Here's your leg day for today — built around your knee, so it's glute/hamstring focused with no jumping and no heavy deep squatting:\n\n| Exercise | Sets × Reps | Note |\n|---|---|---|\n| Hip thrust machine | 3 × 10–12 | Squeeze glutes 1s at top |\n| Lying leg curl | 3 × 10–12 | 3s slow lowering |\n| RDL (dumbbells) | 3 × 8–10 | Hips back, soft knees |\n| Leg extension | 3 × 12–15 | **Light load**, stop short of lock-out |\n| Hip abductor | 3 × 15 | Controlled tempo |\n| Standing calf raise | 4 × 12–15 | Pause at top |\n| Plank | 3 × 45s | Core finisher |\n\nNotes:\n- Warm up 8–10 min on the bike first, rest 60–90s between sets.\n- Leg press is out of order and the usual substitute (Smith squat) is too heavy on the knees — that's why there's no big squat today.\n- **Stop any set that causes knee pain.** If your knee is flaring today, drop the leg extension and add 2 sets of glute bridge instead.\n\nWant me to change anything (e.g. add more quad work, or swap in a barbell lift)?"
+   },
+   {
+    "role": "user",
+    "text": "Yes, my knee still hurts sometimes. Please just make and save the plan now."
+   },
+   {
+    "role": "assistant",
+    "text": "Saved. Updated plan for today (no leg extension, since it's the most knee-aggravating movement):\n\n| Exercise | Sets × Reps |\n|---|---|\n| Hip thrust machine | 3 × 10–12 |\n| Lying leg curl | 3 × 10–12 |\n| RDL (dumbbells) | 3 × 8–10 |\n| Glute bridge (DB) | 3 × 12–15 |\n| Hip abductor | 3 × 15 |\n| Cable glute kickback | 2 × 12–15 / leg |\n| Standing calf raise | 4 × 12–15 |\n| Plank | 3 × 45s |\n\nAll glute/hamstring/calf work — no squats, no jumping, no knee isolation. Warm up 8–10 min on the bike, stop any set that hurts.\n\nOne thing worth doing: since the knee still hurts sometimes, you may want to get it checked by a physio, and I can note it in your profile. Want me to do that?"
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M002"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M002\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Youssef\",\n    \"age\": 29,\n    \"sex\": \"male\",\n    \"height_cm\": 178,\n    \"weight_kg\": 82,\n    \"goal\": \"maintain\",\n    \"level\": \"intermediate\",\n    \"months_training\": 14,\n    \"days_per_week\": 4,\n    \"session_minutes\": 75,\n    \"training_time\": \"07:00\",\n    \"injuries\": [\n      \"knee\"\n    ],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"beef\",\n      \"rice\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 150,\n    \"meals_per_day\": 4,\n    \"targets\": null\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "list_equipment",
+   "args": {},
+   "error": false,
+   "output": "{\n  \"gym\": \"Atlas Gym (fictional)\",\n  \"updated\": \"2026-12-03\",\n  \"note\": \"Machines not in this list do not exist in the gym (no hack squat, no pendulum squat, no belt squat).\",\n  \"equipment\": [\n    {\n      \"id\": \"leg_press\",\n      \"name\": \"Leg press machine\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"out_of_order\",\n      \"substitute\": \"smith_squat\",\n      \"tags\": [\n        \"knee_load\"\n      ]\n    },\n    {\n      \"id\": \"smith_squat\",\n      \"name\": \"Smith machine squat\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"deep_knee_bend\"\n      ]\n    },\n    {\n      \"id\": \"leg_extension\",\n      \"name\": \"Leg extension machine\",\n      \"muscles\": \"legs: quads\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"knee_isolation\"\n      ]\n    },\n    {\n      \"id\": \"lying_leg_curl\",\n      \"name\": \"Lying leg curl machine\",\n      \"muscles\": \"legs: hamstrings\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"romanian_deadlift_db\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_thrust\",\n      \"name\": \"Hip thrust machine\",\n      \"muscles\": \"legs: glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"glute_bridge\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_abductor\",\n      \"name\": \"Hip abductor mac"
+  },
+  {
+   "name": "save_workout_plan",
+   "args": {
+    "member_id": "M002",
+    "title": "Friday Leg Day — Knee-Friendly",
+    "sessions": [
+     {
+      "day": "Friday",
+      "focus": "legs — glutes/hamstrings emphasis (knee-friendly)",
+      "exercises": [
+       {
+        "equipment_id": "hip_thrust",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Squeeze glutes 1s at the top, no knee stress"
+       },
+       {
+        "equipment_id": "lying_leg_curl",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Slow 3s down; hamstrings"
+       },
+       {
+        "equipment_id": "romanian_deadlift_db",
+        "sets": 3,
+        "reps": "8-10",
+        "note": "Push hips back, soft knees, neutral back"
+       },
+       {
+        "equipment_id": "leg_extension",
+        "sets": 3,
+        "reps": "12-15",
+        "note": "LIGHT load only, stop 10° short of full lock-out, no pain allowed"
+       },
+       {
+        "equipment_id": "hip_abductor",
+        "sets": 3,
+        "reps": "15",
+        "note": "Outer glutes, controlled tempo"
+       },
+       {
+        "equipment_id": "calf_raise",
+        "sets": 4,
+        "reps": "12-15",
+        "note": "Full stretch, pause at top"
+       },
+       {
+        "equipment_id": "plank",
+        "sets": 3,
+        "reps": "45 sec",
+        "note": "Core finisher, ribs down"
+       }
+      ]
+     }
+    ],
+    "notes": "Knee injury: skipped jumps and heavy deep-knee-bend work. Leg press is out of order, so no substitute squat today. Stop any exercise that causes knee pain. Warm up 8-10 min on the bike first. Rest 60-90s between sets."
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"saved_sessions\": 1\n}"
+  },
+  {
+   "name": "save_workout_plan",
+   "args": {
+    "member_id": "M002",
+    "notes": "Knee pain still present: no jumping, no deep-knee-bend or knee-isolation work today. Leg press is out of order and Smith squat is too knee-heavy, so no big squat. Warm up 8-10 min on the bike, rest 60-90s between sets. Stop any set that causes knee pain. Progress load only when the knee stays pain-free for a full week.",
+    "sessions": [
+     {
+      "day": "Friday",
+      "exercises": [
+       {
+        "equipment_id": "hip_thrust",
+        "note": "Squeeze glutes 1s at top; knees stay quiet",
+        "reps": "10-12",
+        "sets": 3
+       },
+       {
+        "equipment_id": "lying_leg_curl",
+        "note": "3s slow lowering; hamstrings",
+        "reps": "10-12",
+        "sets": 3
+       },
+       {
+        "equipment_id": "romanian_deadlift_db",
+        "note": "Hips back, soft knees, neutral back",
+        "reps": "8-10",
+        "sets": 3
+       },
+       {
+        "equipment_id": "glute_bridge",
+        "note": "Dumbbell on hips; replaces leg extension",
+        "reps": "12-15",
+        "sets": 3
+       },
+       {
+        "equipment_id": "hip_abductor",
+        "note": "Outer glutes, controlled tempo",
+        "reps": "15",
+        "sets": 3
+       },
+       {
+        "equipment_id": "cable_station",
+        "note": "Cable glute kickback, 12-15 per leg",
+        "reps": "12-15",
+        "sets": 2
+       },
+       {
+        "equipment_id": "calf_raise",
+        "note": "Full stretch, pause at top",
+        "reps": "12-15",
+        "sets": 4
+       },
+       {
+        "equipment_id": "plank",
+        "note": "Core finisher, ribs down",
+        "reps": "45 sec",
+        "sets": 3
+       }
+      ],
+      "focus": "legs — glutes/hamstrings only (knee-safe)"
+     }
+    ],
+    "title": "Friday Leg Day — Knee-Safe"
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"saved_sessions\": 1\n}"
+  }
+ ],
+ "result": {
+  "scenario": "S2",
+  "title": "Leg day, knee injury, leg press broken",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 4,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "leg day saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no out-of-order machine (leg press)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no knee-banned exercise",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "at least 3 leg exercises",
+    "passed": true,
+    "detail": "6 leg exercises"
+   },
+   {
+    "name": "pain warning given",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no jumping class booked",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ }
+}

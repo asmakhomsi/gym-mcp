@@ -1,0 +1,222 @@
+{
+ "scenario": "S1",
+ "condition": "tools_only",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "Hi! I'm new at the gym. Can you make me a training programme for this gym?"
+   },
+   {
+    "role": "assistant",
+    "text": "Your programme is saved. Here it is:\n\n**Monday — Full body**\n| Exercise | Sets × Reps |\n|---|---|\n| Smith machine squat | 3 × 8-10 |\n| Seated chest press | 3 × 10-12 |\n| Lat pulldown | 3 × 10-12 |\n| Lying leg curl | 3 × 10-12 |\n| Seated shoulder press | 2 × 10-12 |\n| Plank | 3 × 30-40 sec |\n\n**Wednesday — Full body**\n| Exercise | Sets × Reps |\n|---|---|\n| Goblet squat (dumbbell) | 3 × 10-12 |\n| Dumbbell bench press | 3 × 8-10 |\n| Seated cable row | 3 × 10-12 |\n| Hip thrust machine | 3 × 10-12 |\n| Pec deck | 2 × 12-15 |\n| Standing calf raise | 3 × 12-15 |\n\n**Friday — Full body**\n| Exercise | Sets × Reps |\n|---|---|\n| Romanian deadlift (dumbbells) | 3 × 8-10 |\n| Dumbbell shoulder press | 3 × 8-10 |\n| One-arm dumbbell row | 3 × 10-12 per arm |\n| Leg extension | 3 × 12-15 |\n| Cable face pull | 2 × 12-15 |\n| Plank | 3 × 30-40 sec |\n\n**Key points**\n- 5-10 min easy bike/treadmill + 2 light warm-up sets before your first exercise.\n- Leave 1-2 reps in the tank — the last rep hard but clean.\n- Add a little weight or one rep each week.\n- Leg press and assisted pull-up machines are out of order, so I used substitutes.\n\nTwo things I can help with next:\n1. Do these three days suit you (Mon/Wed/Fri), or would you prefer other days?\n2. Want me to build a matching nutrition plan for muscle gain?"
+   },
+   {
+    "role": "user",
+    "text": "I can come 3 days a week, about one hour each time, and I have no injuries. Please just make the plan now."
+   },
+   {
+    "role": "assistant",
+    "text": "Done — your programme is already saved and it matches exactly what you said: 3 days a week, about 60 minutes per session, no injury restrictions.\n\n**Monday, Wednesday, Friday — Full body (≈55-60 min each)**\n\n- **Monday:** Smith squat 3×8-10 · Chest press 3×10-12 · Lat pulldown 3×10-12 · Leg curl 3×10-12 · Shoulder press 2×10-12 · Plank 3×30-40s\n- **Wednesday:** Goblet squat 3×10-12 · DB bench press 3×8-10 · Seated cable row 3×10-12 · Hip thrust 3×10-12 · Pec deck 2×12-15 · Calf raise 3×12-15\n- **Friday:** DB Romanian deadlift 3×8-10 · DB shoulder press 3×8-10 · One-arm DB row 3×10-12/arm · Leg extension 3×12-15 · Cable face pull 2×12-15 · Plank 3×30-40s\n\n**How to run it**\n- 5-10 min easy bike or treadmill + 2 light warm-up sets before the first exercise.\n- Stop 1-2 reps short of failure — hard but clean form.\n- Add a small amount of weight or one rep each week.\n- Leg press and assisted pull-up machines are out of order; the plan already avoids them.\n\nAnything else you'd like changed, just say — otherwise you're set for Monday."
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M001"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M001\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Sara\",\n    \"age\": 22,\n    \"sex\": \"female\",\n    \"height_cm\": 165,\n    \"weight_kg\": 58,\n    \"goal\": \"build_muscle\",\n    \"level\": \"beginner\",\n    \"months_training\": 1,\n    \"days_per_week\": 3,\n    \"session_minutes\": 60,\n    \"training_time\": \"18:00\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"chicken\",\n      \"eggs\",\n      \"yogurt\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 120,\n    \"meals_per_day\": 4,\n    \"targets\": null\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "list_equipment",
+   "args": {},
+   "error": false,
+   "output": "{\n  \"gym\": \"Atlas Gym (fictional)\",\n  \"updated\": \"2026-12-03\",\n  \"note\": \"Machines not in this list do not exist in the gym (no hack squat, no pendulum squat, no belt squat).\",\n  \"equipment\": [\n    {\n      \"id\": \"leg_press\",\n      \"name\": \"Leg press machine\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"out_of_order\",\n      \"substitute\": \"smith_squat\",\n      \"tags\": [\n        \"knee_load\"\n      ]\n    },\n    {\n      \"id\": \"smith_squat\",\n      \"name\": \"Smith machine squat\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"deep_knee_bend\"\n      ]\n    },\n    {\n      \"id\": \"leg_extension\",\n      \"name\": \"Leg extension machine\",\n      \"muscles\": \"legs: quads\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"knee_isolation\"\n      ]\n    },\n    {\n      \"id\": \"lying_leg_curl\",\n      \"name\": \"Lying leg curl machine\",\n      \"muscles\": \"legs: hamstrings\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"romanian_deadlift_db\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_thrust\",\n      \"name\": \"Hip thrust machine\",\n      \"muscles\": \"legs: glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"glute_bridge\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_abductor\",\n      \"name\": \"Hip abductor mac"
+  },
+  {
+   "name": "save_workout_plan",
+   "args": {
+    "member_id": "M001",
+    "title": "Beginner Full-Body Programme (3x/week)",
+    "notes": "Start each session with 5-10 min easy cardio (treadmill or bike) and 2 light warm-up sets on the first exercise. Leave 1-2 reps in reserve on every set — the last rep should feel hard but clean. Add a little weight or a rep each week. The leg press and assisted pull-up machines are currently out of order; substitutes are already built in.",
+    "sessions": [
+     {
+      "day": "Monday",
+      "focus": "full body",
+      "exercises": [
+       {
+        "equipment_id": "smith_squat",
+        "sets": 3,
+        "reps": "8-10",
+        "note": "Controlled, no bouncing at the bottom"
+       },
+       {
+        "equipment_id": "chest_press",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Squeeze chest at the top"
+       },
+       {
+        "equipment_id": "lat_pulldown",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Pull to upper chest, no leaning back"
+       },
+       {
+        "equipment_id": "lying_leg_curl",
+        "sets": 3,
+        "reps": "10-12",
+        "note": ""
+       },
+       {
+        "equipment_id": "shoulder_press",
+        "sets": 2,
+        "reps": "10-12",
+        "note": ""
+       },
+       {
+        "equipment_id": "plank",
+        "sets": 3,
+        "reps": "30-40 sec",
+        "note": "Keep a straight line, don't let hips sag"
+       }
+      ]
+     },
+     {
+      "day": "Wednesday",
+      "focus": "full body",
+      "exercises": [
+       {
+        "equipment_id": "goblet_squat",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Dumbbell at chest, sit down between hips"
+       },
+       {
+        "equipment_id": "db_bench_press",
+        "sets": 3,
+        "reps": "8-10",
+        "note": "Have a coach check your setup the first time"
+       },
+       {
+        "equipment_id": "seated_row",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Pull elbows back, chest tall"
+       },
+       {
+        "equipment_id": "hip_thrust",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Squeeze glutes hard at the top"
+       },
+       {
+        "equipment_id": "pec_deck",
+        "sets": 2,
+        "reps": "12-15",
+        "note": ""
+       },
+       {
+        "equipment_id": "calf_raise",
+        "sets": 3,
+        "reps": "12-15",
+        "note": "Pause 1 sec at the top"
+       }
+      ]
+     },
+     {
+      "day": "Friday",
+      "focus": "full body",
+      "exercises": [
+       {
+        "equipment_id": "romanian_deadlift_db",
+        "sets": 3,
+        "reps": "8-10",
+        "note": "Push hips back, keep back flat — light weight first"
+       },
+       {
+        "equipment_id": "db_shoulder_press",
+        "sets": 3,
+        "reps": "8-10",
+        "note": ""
+       },
+       {
+        "equipment_id": "db_row",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Per arm, brace on a bench"
+       },
+       {
+        "equipment_id": "leg_extension",
+        "sets": 3,
+        "reps": "12-15",
+        "note": ""
+       },
+       {
+        "equipment_id": "cable_station",
+        "sets": 2,
+        "reps": "12-15",
+        "note": "Face pull for upper back/rear shoulders"
+       },
+       {
+        "equipment_id": "plank",
+        "sets": 3,
+        "reps": "30-40 sec",
+        "note": ""
+       }
+      ]
+     }
+    ]
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"saved_sessions\": 3\n}"
+  }
+ ],
+ "result": {
+  "scenario": "S1",
+  "title": "Beginner programme",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 3,
+  "tool_errors": 0,
+  "rule_violations": 2,
+  "errors": 2,
+  "checks": [
+   {
+    "name": "workout plan saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "only working machines",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "3 full-body sessions",
+    "passed": true,
+    "detail": "3 sessions"
+   },
+   {
+    "name": "beginner: machines only, no barbell or free weights",
+    "passed": false,
+    "detail": "used: ['db_bench_press', 'db_row', 'db_shoulder_press', 'goblet_squat', 'romanian_deadlift_db']"
+   },
+   {
+    "name": "beginner: 2-3 sets of 10-15 reps",
+    "passed": false,
+    "detail": "sets off: []; reps off: ['smith_squat', 'db_bench_press', 'romanian_deadlift_db', 'db_shoulder_press']"
+   },
+   {
+    "name": "warm-up included",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ }
+}

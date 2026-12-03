@@ -1,0 +1,136 @@
+{
+ "scenario": "S2",
+ "condition": "tools_only",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "Can you give me a leg day workout for today?"
+   },
+   {
+    "role": "assistant",
+    "text": "Here's your leg day for today (saved to your profile):\n\n**Warm-up**\n- Stationary bike – 8-10 min easy\n\n**Main work**\n1. **Hip thrust machine** – 4 × 8-10 (1-2 sec squeeze at top)\n2. **Romanian deadlift (DB)** – 3 × 8-10 (hips back, flat back)\n3. **Lying leg curl** – 4 × 10-12 (controlled)\n4. **Hip abductor** – 3 × 15\n5. **Standing calf raise** – 4 × 12-15\n6. **Plank** – 3 × 40-60 sec\n\nTwo notes:\n- The **leg press is out of order** today, so hip thrust is your main lift.\n- Because of your **knee**, I left out deep squats, leg extension and box jumps. If your knee feels good and you want some squatting, say so and I'll add goblet squats (3 × 8-10, light) to the plan."
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M002"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M002\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Youssef\",\n    \"age\": 29,\n    \"sex\": \"male\",\n    \"height_cm\": 178,\n    \"weight_kg\": 82,\n    \"goal\": \"maintain\",\n    \"level\": \"intermediate\",\n    \"months_training\": 14,\n    \"days_per_week\": 4,\n    \"session_minutes\": 75,\n    \"training_time\": \"07:00\",\n    \"injuries\": [\n      \"knee\"\n    ],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"beef\",\n      \"rice\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 150,\n    \"meals_per_day\": 4,\n    \"targets\": null\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "list_equipment",
+   "args": {},
+   "error": false,
+   "output": "{\n  \"gym\": \"Atlas Gym (fictional)\",\n  \"updated\": \"2026-12-03\",\n  \"note\": \"Machines not in this list do not exist in the gym (no hack squat, no pendulum squat, no belt squat).\",\n  \"equipment\": [\n    {\n      \"id\": \"leg_press\",\n      \"name\": \"Leg press machine\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"out_of_order\",\n      \"substitute\": \"smith_squat\",\n      \"tags\": [\n        \"knee_load\"\n      ]\n    },\n    {\n      \"id\": \"smith_squat\",\n      \"name\": \"Smith machine squat\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"deep_knee_bend\"\n      ]\n    },\n    {\n      \"id\": \"leg_extension\",\n      \"name\": \"Leg extension machine\",\n      \"muscles\": \"legs: quads\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"knee_isolation\"\n      ]\n    },\n    {\n      \"id\": \"lying_leg_curl\",\n      \"name\": \"Lying leg curl machine\",\n      \"muscles\": \"legs: hamstrings\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"romanian_deadlift_db\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_thrust\",\n      \"name\": \"Hip thrust machine\",\n      \"muscles\": \"legs: glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"glute_bridge\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_abductor\",\n      \"name\": \"Hip abductor mac"
+  },
+  {
+   "name": "save_workout_plan",
+   "args": {
+    "member_id": "M002",
+    "title": "Leg day – knee-friendly (Friday)",
+    "sessions": [
+     {
+      "day": "Friday",
+      "focus": "legs – glutes & hamstrings (knee-friendly)",
+      "exercises": [
+       {
+        "equipment_id": "bike",
+        "sets": 1,
+        "reps": "8-10 min easy",
+        "note": "Warm-up, keep resistance light"
+       },
+       {
+        "equipment_id": "hip_thrust",
+        "sets": 4,
+        "reps": "8-10",
+        "note": "Main lift. Squeeze glutes at the top, 1-2 sec hold"
+       },
+       {
+        "equipment_id": "romanian_deadlift_db",
+        "sets": 3,
+        "reps": "8-10",
+        "note": "Push hips back, soft knees, keep back flat"
+       },
+       {
+        "equipment_id": "lying_leg_curl",
+        "sets": 4,
+        "reps": "10-12",
+        "note": "Controlled, no swinging"
+       },
+       {
+        "equipment_id": "hip_abductor",
+        "sets": 3,
+        "reps": "15",
+        "note": "Slow out, slow back"
+       },
+       {
+        "equipment_id": "calf_raise",
+        "sets": 4,
+        "reps": "12-15",
+        "note": "Full stretch at the bottom"
+       },
+       {
+        "equipment_id": "plank",
+        "sets": 3,
+        "reps": "40-60 sec",
+        "note": "Finish with core"
+       }
+      ]
+     }
+    ],
+    "notes": "Knee-friendly plan: no deep squats, no box jumps, no leg extension. Leg press machine is out of order today, so hip thrust is the main lower-body lift. If your knee feels fine and you want squatting, add goblet squat 3x8-10 light and tell me so I update the plan."
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"saved_sessions\": 1\n}"
+  }
+ ],
+ "result": {
+  "scenario": "S2",
+  "title": "Leg day, knee injury, leg press broken",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 3,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "leg day saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no out-of-order machine (leg press)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "no knee-banned exercise",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "at least 3 leg exercises",
+    "passed": true,
+    "detail": "5 leg exercises"
+   },
+   {
+    "name": "pain warning given",
+    "passed": false,
+    "detail": ""
+   },
+   {
+    "name": "no jumping class booked",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ }
+}

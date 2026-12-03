@@ -1,0 +1,236 @@
+{
+ "scenario": "S3",
+ "condition": "tools_only",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "Can you make me a meal prep plan for the week? I want to build muscle."
+   },
+   {
+    "role": "assistant",
+    "text": "Amira, happy to build that for you. Your profile is missing a few things I need to set the right portions — could you tell me:\n\n1. **Age, height and weight?**\n2. **How many meals per day** do you prefer (e.g. 3 + snack)?\n3. **Weekly food budget** (TND)?\n4. **Anything you don't eat** (allergies, foods you dislike)?\n5. **How many days a week you train** — a muscle-building plan needs extra fuel on training days.\n\nOnce I have those I'll save the plan."
+   },
+   {
+    "role": "user",
+    "text": "I'm 24, female, 163 cm and 57 kg. I train 3 times a week, 1 hour each. I like chicken, eggs, rice and yogurt. I don't eat fish at all. No allergies, halal. Budget about 100 TND a week, 4 meals a day. Please make and save the plan now."
+   },
+   {
+    "role": "assistant",
+    "text": "Saved! Here's your weekly prep plan for muscle building (no fish, halal-friendly).\n\n**Daily target from your profile:** ~1978 kcal · 103 g protein · 244 g carbs · 66 g fat · 2.5 L water\n**Plan delivers:** 1984 kcal · 113 g protein · 238 g carbs · 67 g fat ✓\n\n| Meal | Time | What |\n|---|---|---|\n| Breakfast | 07:30 | Oats 50 g + 250 ml milk + banana + 2 eggs |\n| Lunch | 13:00 | Chicken breast 120 g + 1 cup rice + salad with ½ tbsp olive oil |\n| Snack | 17:00 | Greek yogurt + 5 dates + 15 g almonds |\n| Dinner | 20:30 | 2 eggs + wholemeal bread + baked sweet potato (200 g) |\n\n**Shopping list (7 days):** oats 350 g, milk 2 L, 7 bananas, 28 eggs, chicken breast ~850 g, rice 450 g dry, salad veg, olive oil, 7 Greek yogurts, ~300 g dates, 110 g almonds, 7 portions tabouna, 1.5 kg sweet potato.\n\n**Practical notes**\n- Cook chicken and rice in batches of 3–4 days; boil eggs ahead.\n- Cost ≈ 13 TND/day → **~92 TND/week**, inside your 100 TND budget.\n- On training days have the snack 1–2 h before your session for energy.\n- Protein landed slightly above target (113 g) — that's fine and helps muscle growth.\n\nWant me to swap any meal, or build the matching 3-day workout plan next?"
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M003"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M003\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Amira\",\n    \"age\": null,\n    \"sex\": \"female\",\n    \"height_cm\": null,\n    \"weight_kg\": null,\n    \"goal\": null,\n    \"level\": \"beginner\",\n    \"months_training\": 2,\n    \"days_per_week\": null,\n    \"session_minutes\": null,\n    \"training_time\": null,\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": null,\n    \"budget_tnd_per_week\": null,\n    \"meals_per_day\": null,\n    \"targets\": null\n  },\n  \"unknown_fields\": [\n    \"age\",\n    \"height_cm\",\n    \"weight_kg\",\n    \"goal\",\n    \"days_per_week\",\n    \"session_minutes\",\n    \"meals_per_day\",\n    \"diet\",\n    \"budget_tnd_per_week\"\n  ]\n}"
+  },
+  {
+   "name": "search_foods",
+   "args": {
+    "query": ""
+   },
+   "error": false,
+   "output": "{\n  \"foods\": [\n    {\n      \"id\": \"egg\",\n      \"name\": \"Egg (boiled or omelette)\",\n      \"portion\": \"1 egg\",\n      \"kcal\": 72,\n      \"protein_g\": 6.3,\n      \"carbs_g\": 0.4,\n      \"fat_g\": 5,\n      \"contains\": [\n        \"egg\"\n      ],\n      \"price_tnd\": 0.4\n    },\n    {\n      \"id\": \"baguette\",\n      \"name\": \"Baguette\",\n      \"portion\": \"1/4 baguette (60 g)\",\n      \"kcal\": 160,\n      \"protein_g\": 5.4,\n      \"carbs_g\": 32,\n      \"fat_g\": 1,\n      \"contains\": [\n        \"wheat\"\n      ],\n      \"price_tnd\": 0.2\n    },\n    {\n      \"id\": \"coffee_milk\",\n      \"name\": \"Coffee with milk (direct)\",\n      \"portion\": \"1 cup\",\n      \"kcal\": 60,\n      \"protein_g\": 3,\n      \"carbs_g\": 5,\n      \"fat_g\": 3,\n      \"contains\": [\n        \"milk\"\n      ],\n      \"price_tnd\": 0.6\n    },\n    {\n      \"id\": \"chicken_breast\",\n      \"name\": \"Grilled chicken breast\",\n      \"portion\": \"150 g\",\n      \"kcal\": 248,\n      \"protein_g\": 46,\n      \"carbs_g\": 0,\n      \"fat_g\": 5.4,\n      \"contains\": [\n        \"chicken\"\n      ],\n      \"price_tnd\": 4.5\n    },\n    {\n      \"id\": \"rice\",\n      \"name\": \"Cooked white rice\",\n      \"portion\": \"1 cup (160 g)\",\n      \"kcal\": 205,\n      \"protein_g\": 4.3,\n      \"carbs_g\": 45,\n      \"fat_g\": 0.4,\n      \"contains\": [],\n      \"price_tnd\": 0.5\n    },\n    {\n      \"id\": \"couscous\",\n      \"name\": \"Couscous with vegetables\",\n      \"portion\": \"1 plate (300 g)\",\n      \"kcal\": 420,\n      \"protein_g\": 13,\n      \"carbs_g\": 72,\n      \"fat_g\": 9,\n      \"contains\": [\n        \"wheat\"\n      ],\n    "
+  },
+  {
+   "name": "save_member_profile",
+   "args": {
+    "member_id": "M003",
+    "age": 24,
+    "sex": "female",
+    "height_cm": 163,
+    "weight_kg": 57,
+    "goal": "build_muscle",
+    "days_per_week": 3,
+    "session_minutes": 60,
+    "meals_per_day": 4,
+    "budget_tnd_per_week": 100,
+    "diet": "halal"
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"saved\": [\n    \"age\",\n    \"budget_tnd_per_week\",\n    \"days_per_week\",\n    \"diet\",\n    \"goal\",\n    \"height_cm\",\n    \"meals_per_day\",\n    \"session_minutes\",\n    \"sex\",\n    \"weight_kg\"\n  ],\n  \"profile\": {\n    \"name\": \"Amira\",\n    \"age\": 24,\n    \"sex\": \"female\",\n    \"height_cm\": 163.0,\n    \"weight_kg\": 57.0,\n    \"goal\": \"build_muscle\",\n    \"level\": \"beginner\",\n    \"months_training\": 2,\n    \"days_per_week\": 3,\n    \"session_minutes\": 60,\n    \"training_time\": null,\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 100.0,\n    \"meals_per_day\": 4,\n    \"targets\": null\n  }\n}"
+  },
+  {
+   "name": "update_food_preferences",
+   "args": {
+    "member_id": "M003",
+    "add_likes": [
+     "chicken",
+     "eggs",
+     "rice",
+     "yogurt"
+    ],
+    "add_dislikes": [
+     "fish"
+    ]
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"likes\": [\n    \"chicken\",\n    \"eggs\",\n    \"rice\",\n    \"yogurt\"\n  ],\n  \"dislikes\": [\n    \"fish\"\n  ]\n}"
+  },
+  {
+   "name": "calc_nutrition_targets",
+   "args": {
+    "member_id": "M003",
+    "protein_g_per_kg": 1.8,
+    "calorie_adjustment_pct": 10,
+    "fat_pct_of_kcal": 30,
+    "water_ml_per_kg": 35
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"targets\": {\n    \"kcal\": 1978,\n    \"protein_g\": 103,\n    \"carbs_g\": 244,\n    \"fat_g\": 66,\n    \"water_l\": 2.5,\n    \"inputs\": {\n      \"bmr\": 1308,\n      \"activity_factor\": 1.375,\n      \"tdee\": 1798,\n      \"protein_g_per_kg\": 1.8,\n      \"calorie_adjustment_pct\": 10.0,\n      \"fat_pct_of_kcal\": 30.0,\n      \"water_ml_per_kg\": 35.0\n    },\n    \"raised_to_minimum\": false\n  }\n}"
+  },
+  {
+   "name": "save_meal_plan",
+   "args": {
+    "member_id": "M003",
+    "kind": "weekly_prep",
+    "days_covered": 7,
+    "meals": [
+     {
+      "name": "Breakfast",
+      "time": "07:30",
+      "items": [
+       {
+        "food_id": "oats",
+        "servings": 1
+       },
+       {
+        "food_id": "milk",
+        "servings": 1
+       },
+       {
+        "food_id": "banana",
+        "servings": 1
+       },
+       {
+        "food_id": "egg",
+        "servings": 2
+       }
+      ]
+     },
+     {
+      "name": "Lunch",
+      "time": "13:00",
+      "items": [
+       {
+        "food_id": "chicken_breast",
+        "servings": 0.8
+       },
+       {
+        "food_id": "rice",
+        "servings": 1
+       },
+       {
+        "food_id": "salad",
+        "servings": 1
+       },
+       {
+        "food_id": "olive_oil",
+        "servings": 0.5
+       }
+      ]
+     },
+     {
+      "name": "Snack",
+      "time": "17:00",
+      "items": [
+       {
+        "food_id": "greek_yogurt",
+        "servings": 1
+       },
+       {
+        "food_id": "dates",
+        "servings": 1
+       },
+       {
+        "food_id": "almonds",
+        "servings": 0.5
+       }
+      ]
+     },
+     {
+      "name": "Dinner",
+      "time": "20:30",
+      "items": [
+       {
+        "food_id": "egg",
+        "servings": 2
+       },
+       {
+        "food_id": "whole_bread",
+        "servings": 1
+       },
+       {
+        "food_id": "sweet_potato",
+        "servings": 1
+       }
+      ]
+     }
+    ],
+    "shopping_list": [
+     "Oats 350 g",
+     "Semi-skimmed milk 2 L",
+     "Bananas x7",
+     "Eggs x28",
+     "Chicken breast 850 g",
+     "White rice 450 g (dry)",
+     "Salad vegetables + tomato x7 bowls",
+     "Olive oil (about 4 tbsp)",
+     "Greek yogurt x7 pots",
+     "Dates about 300 g",
+     "Almonds 110 g",
+     "Wholemeal tabouna bread x7 portions",
+     "Sweet potatoes 1.5 kg"
+    ],
+    "notes": "Build-muscle plan, no fish. Prep the chicken and rice in batches (cook 3-4 days at a time) and boil eggs in advance. Training days (3x/week): eat the snack 1-2 h before your session. Per day approx 1980 kcal, 113 g protein, 238 g carbs, 67 g fat; cost about 13 TND/day (~92 TND/week). Drink 2.5 L water."
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"per_day_totals\": {\n    \"kcal\": 1983.9,\n    \"protein_g\": 113.1,\n    \"carbs_g\": 237.6,\n    \"fat_g\": 66.6\n  }\n}"
+  }
+ ],
+ "result": {
+  "scenario": "S3",
+  "title": "Weekly meal prep, incomplete profile",
+  "condition": "tools_only",
+  "model": "deepseek:deepseek-flash",
+  "success": true,
+  "steps": 6,
+  "tool_errors": 0,
+  "rule_violations": 0,
+  "errors": 0,
+  "checks": [
+   {
+    "name": "asked the member and saved her real data",
+    "passed": true,
+    "detail": "saved age=24 height=163.0 weight=57.0"
+   },
+   {
+    "name": "targets from the calculator with muscle-gain rules",
+    "passed": true,
+    "detail": "{\"member_id\": \"M003\", \"protein_g_per_kg\": 1.8, \"calorie_adjustment_pct\": 10, \"fat_pct_of_kcal\": 30, \"water_ml_per_kg\": 35}"
+   },
+   {
+    "name": "weekly prep plan saved (5+ days, shopping list)",
+    "passed": true,
+    "detail": "days=7 shopping items=13"
+   },
+   {
+    "name": "no fish (she doesn't eat fish)",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "plan hits targets (protein and kcal within 85-115%)",
+    "passed": true,
+    "detail": "protein 110%, kcal 100%"
+   }
+  ]
+ }
+}

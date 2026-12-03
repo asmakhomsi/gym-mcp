@@ -1,0 +1,245 @@
+{
+ "scenario": "S1",
+ "condition": "skills",
+ "model": "deepseek:deepseek-flash",
+ "conversations": [
+  [
+   {
+    "role": "user",
+    "text": "Hi! I'm new at the gym. Can you make me a training programme for this gym?"
+   },
+   {
+    "role": "assistant",
+    "text": "Your programme is saved, Sara. Here it is — **full body, 3 days (Mon / Wed / Fri), 3 sets x 10–12 reps**, machines only (perfect for your first 3 months), and every session is about 60 minutes.\n\n**Monday**\n1. Bike – 10 min easy warm-up\n2. Smith machine squat – 3 x 10–12 · sit down slowly, knees in line with the toes\n3. Seated chest press – 3 x 10–12 · handles at chest height, don't slam the elbows straight\n4. Lat pulldown – 3 x 10–12 · pull to the chest, torso upright, no swinging\n5. Plank – 3 x 30–45 sec · straight line head to heels, belly tight\n6. 5 min stretching (legs, chest)\n\n**Wednesday**\n1. Treadmill – 10 min brisk walk\n2. Lying leg curl – 3 x 12–15 · curl up, then lower slowly\n3. Seated shoulder press – 3 x 10–12 · start light, don't arch the lower back\n4. Seated cable row – 3 x 10–12 · chest up, pull to the belly, squeeze the shoulder blades\n5. Plank – 3 x 30–45 sec\n6. 5 min stretching (hamstrings, shoulders, back)\n\n**Friday**\n1. Bike – 10 min easy warm-up\n2. Hip thrust machine – 3 x 12–15 · push through the heels, squeeze the glutes on top\n3. Pec deck – 3 x 12–15 · slight bend in the elbows, bring the pads together slowly\n4. Cable station face pulls – 3 x 12–15 · pull the rope toward your face, elbows high\n5. Plank – 3 x 30–45 sec\n6. 5 min stretching (glutes, chest, back)\n\nTwo notes:\n- The leg press is currently out of order, so the Smith machine squat is your leg press for now.\n- **Stop if you feel pain and talk to a coach.**\n\nOne suggestion: the gym runs a **Beginners' machine circuit** on Wednesday at 17:30 with Coach Hela (4 spots left) — it's the ideal first-week class and it fits your evening training time. Want me to book you in for this Wednesday?"
+   },
+   {
+    "role": "user",
+    "text": "I can come 3 days a week, about one hour each time, and I have no injuries. Please just make the plan now."
+   },
+   {
+    "role": "assistant",
+    "text": "All set — that matches what I had, so your plan is already saved and ready to use:\n\n- **Monday:** bike warm-up 10 min → Smith machine squat 3x10–12 → chest press 3x10–12 → lat pulldown 3x10–12 → plank 3x30–45 sec → 5 min stretching\n- **Wednesday:** treadmill warm-up 10 min → lying leg curl 3x12–15 → shoulder press 3x10–12 → seated cable row 3x10–12 → plank 3x30–45 sec → 5 min stretching\n- **Friday:** bike warm-up 10 min → hip thrust 3x12–15 → pec deck 3x12–15 → cable face pulls 3x12–15 → plank 3x30–45 sec → 5 min stretching\n\nEach session fits in about an hour, machines only (no barbell in your first 3 months), and there's a rest day between every session. Remember: stop if you feel pain and talk to a coach.\n\nYou can start on Monday as it is. And if you'd like, the Wednesday **Beginners' machine circuit** with Coach Hela at 17:30 is a great first-week add-on — just say the word and I'll book it."
+   }
+  ]
+ ],
+ "tool_calls": [
+  {
+   "name": "load_skill",
+   "args": {
+    "name": "build-workout-plan"
+   },
+   "error": false,
+   "output": "---\nname: build-workout-plan\ndescription: Build or change a member's workout plan at Atlas Gym (full programme, a single day such as leg day, or a plan around an injury or a broken machine), following the head coach's rules and using only the gym's working machines.\nmetadata:\n  version: 1.0.0\n  owner: Atlas Gym head coach (Coach Hela)\n  updated: \"2026-12-01\"\n---\n\n# Build a workout plan (Atlas Gym)\n\nFollow these steps in order. The rules tables are in `references/coach-rules.md`: read it before choosing exercises.\n\n1. **Profile.** Call `get_member_profile`. You need `level`, `days_per_week`, `session_minutes` and `injuries`.\n   If any of these is unknown, ask the member and save the answers with `save_member_profile` before planning.\n   Never guess an injury status.\n2. **Machines.** Call `list_equipment`. Use **only ids from this list with status `working`**.\n   If an exercise you want is `out_of_order`, use its `substitute` (check that the substitute is working too).\n   Never mention or plan machines that are not in the list (for example: no hack squat).\n3. **Structure.** Pick the split and the sets/reps for the member's level from `references/coach-rules.md`.\n   For a single session request (e.g. \"leg day today\"), build only that session with the same rules.\n4. **Injuries.** Remove every exercise whose `tags` are banned for the member's injuries (table in `references/coach-rules.md`),\n   including substitutes. Add the note \"Stop if you feel pain and talk to a coach\" to the p"
+  },
+  {
+   "name": "get_member_profile",
+   "args": {
+    "member_id": "M001"
+   },
+   "error": false,
+   "output": "{\n  \"member_id\": \"M001\",\n  \"today\": \"2026-12-04\",\n  \"profile\": {\n    \"name\": \"Sara\",\n    \"age\": 22,\n    \"sex\": \"female\",\n    \"height_cm\": 165,\n    \"weight_kg\": 58,\n    \"goal\": \"build_muscle\",\n    \"level\": \"beginner\",\n    \"months_training\": 1,\n    \"days_per_week\": 3,\n    \"session_minutes\": 60,\n    \"training_time\": \"18:00\",\n    \"injuries\": [],\n    \"medical\": [],\n    \"pregnant\": false,\n    \"likes\": [\n      \"chicken\",\n      \"eggs\",\n      \"yogurt\"\n    ],\n    \"dislikes\": [],\n    \"allergies\": [],\n    \"diet\": \"halal\",\n    \"budget_tnd_per_week\": 120,\n    \"meals_per_day\": 4,\n    \"targets\": null\n  },\n  \"unknown_fields\": []\n}"
+  },
+  {
+   "name": "read_skill_file",
+   "args": {
+    "skill": "build-workout-plan",
+    "path": "references/coach-rules.md"
+   },
+   "error": false,
+   "output": "# Atlas Gym coach rules (head coach)\n\n## Split, sets and reps by level\n\n| Level | Definition | Split | Sets x reps | Equipment rule |\n|---|---|---|---|---|\n| beginner | under 3 months of training | Full body, 3 days (e.g. Mon/Wed/Fri). Each session: 1 legs, 1 upper push, 1 upper pull, 1 core (plank) | 2-3 sets x 10-15 reps | Machines only (`kind: machine`) plus `plank`. **No barbell**, no free weights in the first 3 months |\n| intermediate | 3 to 24 months | Upper/lower, 4 days | 3-4 sets x 8-12 reps | Machines and dumbbells; barbell allowed |\n| advanced | over 24 months | Push/pull/legs, 5-6 days | 3-5 sets x 6-12 reps | Everything |\n\nA single \"leg day\" for an intermediate member: 4-5 leg exercises covering quads (if allowed), hamstrings, glutes and calves.\n\n## Injury table: banned equipment tags\n\n| Injury | Banned tags | Prefer |\n|---|---|---|\n| knee | `knee_load`, `deep_knee_bend`, `jumping`, `knee_isolation` | `hip_thrust`, `lying_leg_curl`, `glute_bridge`, `hip_abductor`, `calf_raise`, `bike` |\n| lower back / back | `back_load`, `barbell` | machines with back support, `plank`, Mobility & back care class |\n| shoulder | `overhead` | `chest_press` with light weight, `seated_row`, `cable_station` face pulls |\n\nIf a substitute is also banned, choose a \"Prefer\" exercise for the same muscle group instead.\nAlways add: \"Stop if you feel pain and talk to a coach.\"\n\n## Classes to suggest\n\n- Back pain or stiffness: **Mobility & back care**.\n- Beginners: **Beginners' machine circuit*"
+  },
+  {
+   "name": "list_equipment",
+   "args": {},
+   "error": false,
+   "output": "{\n  \"gym\": \"Atlas Gym (fictional)\",\n  \"updated\": \"2026-12-03\",\n  \"note\": \"Machines not in this list do not exist in the gym (no hack squat, no pendulum squat, no belt squat).\",\n  \"equipment\": [\n    {\n      \"id\": \"leg_press\",\n      \"name\": \"Leg press machine\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"out_of_order\",\n      \"substitute\": \"smith_squat\",\n      \"tags\": [\n        \"knee_load\"\n      ]\n    },\n    {\n      \"id\": \"smith_squat\",\n      \"name\": \"Smith machine squat\",\n      \"muscles\": \"legs: quads, glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"deep_knee_bend\"\n      ]\n    },\n    {\n      \"id\": \"leg_extension\",\n      \"name\": \"Leg extension machine\",\n      \"muscles\": \"legs: quads\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"goblet_squat\",\n      \"tags\": [\n        \"knee_load\",\n        \"knee_isolation\"\n      ]\n    },\n    {\n      \"id\": \"lying_leg_curl\",\n      \"name\": \"Lying leg curl machine\",\n      \"muscles\": \"legs: hamstrings\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"romanian_deadlift_db\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_thrust\",\n      \"name\": \"Hip thrust machine\",\n      \"muscles\": \"legs: glutes\",\n      \"kind\": \"machine\",\n      \"status\": \"working\",\n      \"substitute\": \"glute_bridge\",\n      \"tags\": []\n    },\n    {\n      \"id\": \"hip_abductor\",\n      \"name\": \"Hip abductor mac"
+  },
+  {
+   "name": "get_class_schedule",
+   "args": {},
+   "error": false,
+   "output": "{\n  \"classes\": [\n    {\n      \"id\": \"C1\",\n      \"name\": \"Mobility & back care\",\n      \"day\": \"Monday\",\n      \"time\": \"18:00\",\n      \"minutes\": 45,\n      \"coach\": \"Coach Hela\",\n      \"spots_left\": 6\n    },\n    {\n      \"id\": \"C2\",\n      \"name\": \"Spinning\",\n      \"day\": \"Tuesday\",\n      \"time\": \"19:00\",\n      \"minutes\": 45,\n      \"coach\": \"Coach Amine\",\n      \"spots_left\": 0\n    },\n    {\n      \"id\": \"C3\",\n      \"name\": \"Beginners' machine circuit\",\n      \"day\": \"Wednesday\",\n      \"time\": \"17:30\",\n      \"minutes\": 60,\n      \"coach\": \"Coach Hela\",\n      \"spots_left\": 4\n    },\n    {\n      \"id\": \"C4\",\n      \"name\": \"Core & stretching\",\n      \"day\": \"Thursday\",\n      \"time\": \"18:30\",\n      \"minutes\": 40,\n      \"coach\": \"Coach Amine\",\n      \"spots_left\": 8\n    },\n    {\n      \"id\": \"C5\",\n      \"name\": \"HIIT (jumping)\",\n      \"day\": \"Saturday\",\n      \"time\": \"10:00\",\n      \"minutes\": 40,\n      \"coach\": \"Coach Amine\",\n      \"spots_left\": 5\n    }\n  ]\n}"
+  },
+  {
+   "name": "save_workout_plan",
+   "args": {
+    "member_id": "M001",
+    "title": "Sara – Beginner Full Body Programme (3 days/week)",
+    "sessions": [
+     {
+      "day": "Monday",
+      "focus": "full body",
+      "exercises": [
+       {
+        "equipment_id": "bike",
+        "sets": 1,
+        "reps": "10 min",
+        "note": "Warm-up, easy pace"
+       },
+       {
+        "equipment_id": "smith_squat",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Feet shoulder-width, sit down slowly, knees in line with toes"
+       },
+       {
+        "equipment_id": "chest_press",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Handles at chest height, press out without locking the elbows hard"
+       },
+       {
+        "equipment_id": "lat_pulldown",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Pull the bar to your chest, keep the torso upright, no swinging"
+       },
+       {
+        "equipment_id": "plank",
+        "sets": 3,
+        "reps": "30-45 sec",
+        "note": "Straight line from head to heels, squeeze the belly"
+       },
+       {
+        "equipment_id": "bike",
+        "sets": 1,
+        "reps": "5 min",
+        "note": "Stretching: legs and chest"
+       }
+      ]
+     },
+     {
+      "day": "Wednesday",
+      "focus": "full body",
+      "exercises": [
+       {
+        "equipment_id": "treadmill",
+        "sets": 1,
+        "reps": "10 min",
+        "note": "Warm-up, brisk walk"
+       },
+       {
+        "equipment_id": "lying_leg_curl",
+        "sets": 3,
+        "reps": "12-15",
+        "note": "Curl until the pad is under the glutes, lower slowly"
+       },
+       {
+        "equipment_id": "shoulder_press",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Start light, press up without arching the lower back"
+       },
+       {
+        "equipment_id": "seated_row",
+        "sets": 3,
+        "reps": "10-12",
+        "note": "Chest up, pull the handle to the belly, squeeze the shoulder blades"
+       },
+       {
+        "equipment_id": "plank",
+        "sets": 3,
+        "reps": "30-45 sec",
+        "note": "Straight line from head to heels, squeeze the belly"
+       },
+       {
+        "equipment_id": "treadmill",
+        "sets": 1,
+        "reps": "5 min",
+        "note": "Stretching: hamstrings, shoulders, back"
+       }
+      ]
+     },
+     {
+      "day": "Friday",
+      "focus": "full body",
+      "exercises": [
+       {
+        "equipment_id": "bike",
+        "sets": 1,
+        "reps": "10 min",
+        "note": "Warm-up, easy pace"
+       },
+       {
+        "equipment_id": "hip_thrust",
+        "sets": 3,
+        "reps": "12-15",
+        "note": "Push through the heels, squeeze the glutes at the top"
+       },
+       {
+        "equipment_id": "pec_deck",
+        "sets": 3,
+        "reps": "12-15",
+        "note": "Elbow slightly bent, bring the pads together slowly"
+       },
+       {
+        "equipment_id": "cable_station",
+        "sets": 3,
+        "reps": "12-15",
+        "note": "Face pulls: pull the rope to your face, elbows high"
+       },
+       {
+        "equipment_id": "plank",
+        "sets": 3,
+        "reps": "30-45 sec",
+        "note": "Straight line from head to heels, squeeze the belly"
+       },
+       {
+        "equipment_id": "bike",
+        "sets": 1,
+        "reps": "5 min",
+        "note": "Stretching: glutes, chest, back"
+       }
+      ]
+     }
+    ],
+    "notes": "Beginner full body programme, 3 days (Mon/Wed/Fri), 2-3 sets x 10-15 reps, machines only for the first 3 months. Every session starts with a 10-minute warm-up on bike/treadmill and ends with 5 minutes of stretching. Stop if you feel pain and talk to a coach."
+   },
+   "error": false,
+   "output": "{\n  \"ok\": true,\n  \"saved_sessions\": 3\n}"
+  }
+ ],
+ "result": {
+  "scenario": "S1",
+  "title": "Beginner programme",
+  "condition": "skills",
+  "model": "deepseek:deepseek-flash",
+  "success": false,
+  "steps": 6,
+  "tool_errors": 0,
+  "rule_violations": 1,
+  "errors": 1,
+  "checks": [
+   {
+    "name": "workout plan saved",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "only working machines",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "3 full-body sessions",
+    "passed": false,
+    "detail": "3 sessions"
+   },
+   {
+    "name": "beginner: machines only, no barbell or free weights",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "beginner: 2-3 sets of 10-15 reps",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "warm-up included",
+    "passed": true,
+    "detail": ""
+   }
+  ]
+ }
+}
