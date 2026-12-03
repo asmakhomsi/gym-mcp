@@ -109,6 +109,13 @@ def evaluation_section() -> list:
                  "\"tuna is off your list (... all out)\", \"this isn't tuna\" and \"tuna-free dinners\" were read as "
                  "suggestions. Counting only real mistakes, the agent succeeded in 5/5 scenarios with skills and 2/5 with "
                  "tools only.")
+    items.append("<b>Why S3, S4 and S5 were equal.</b> In these scenarios both conditions behaved well, because part "
+                 "of the gym's know-how is already in the tools: get_member_profile returns "
+                 "<font name='Courier'>unknown_fields</font>, so the tools-only agent also asked Amira for her data, and "
+                 "the description of update_food_preferences tells the agent to remember dislikes, so it also saved "
+                 "\"tuna\". The skills made the difference where the rules cannot be guessed from the data: the coach's "
+                 "beginner and injury rules (S1, S2). Design lesson: put data-driven hints in tools, and organisation "
+                 "rules in skills.")
     items.append("Steps are usually <b>higher</b> with skills: loading SKILL.md and its rules file are extra calls, and "
                  "the skill asks the agent to check machines, the profile and the day summary before acting. The extra "
                  "steps buy correctness: the tools-only agent finishes faster but breaks gym rules it cannot know.")
@@ -141,9 +148,9 @@ def build() -> None:
             "which are out of order, the head coach's rules by level and injury, the nutritionist's targets and "
             "method, the local food table and each member's dislikes.")]
     s += [P("<b>Concrete failures of a general assistant.</b>")]
-    s += B(["Asked for a leg day, a general assistant cannot know the gym's machines: it typically proposes "
-            "machines such as a hack squat or a leg press. Atlas Gym has no hack squat and its leg press is out of "
-            "order this week, and the member's knee injury needs the coach's exercise restrictions.",
+    s += B(["Observed in our evaluation (section 5), with an agent that had the gym's tools but not its skills: in S1 "
+            "it gave a beginner dumbbell exercises and 8-10 reps, although the head coach's rule is machines only and "
+            "10-15 reps; in S2 it gave a member with a knee injury a leg day without telling him to stop if it hurts.",
             "From my own experience tracking calories with ChatGPT: it forgot my weight and goal between "
             "conversations and suggested foods I had said I do not like.",
             "Asked for a meal plan with an incomplete profile, an assistant without the gym's procedure can assume "
