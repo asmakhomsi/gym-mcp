@@ -59,7 +59,8 @@ def evaluation_section() -> list:
                "the skills catalog (name and description from <font name='Courier'>skills/list</font>) and two host "
                "tools, load_skill and read_skill_file, which read the skill through "
                "<font name='Courier'>resources/read</font> after verifying its digest. A simulated member answers once "
-               "if the agent asks a question. Success means every automatic check passed (checks read the saved "
+               "with the scenario's prepared answer when the agent's turn ends without saving a plan (for example after "
+               "it asks for missing data). Success means every automatic check passed (checks read the saved "
                "plans, profile and logs). Steps = tool calls, skill loads included. Errors = failed tool calls + rule "
                "violations."))
     if not path.exists():
@@ -94,18 +95,34 @@ def evaluation_section() -> list:
     s.append(P("<b>What the numbers show.</b>", ParagraphStyle("x", parent=body, spaceBefore=6)))
     items = []
     if fails:
-        items.append("Most frequent failures <b>without skills</b>: " +
+        items.append("Failed checks <b>without skills</b>: " +
                      ", ".join(f"{n} ({k}×)" for n, k in fails.most_common(4)) + ".")
     if sk:
-        items.append("Remaining failures <b>with skills</b>: " + ", ".join(f"{n} ({k}×)" for n, k in sk.most_common(4)) + ".")
+        items.append("Failed checks <b>with skills</b>: " + ", ".join(f"{n} ({k}×)" for n, k in sk.most_common(4)) + ".")
     else:
         items.append("With skills, every automatic check passed.")
+    items.append("<b>Reading the failures</b> (from the traces). The S1 and S2 tools-only failures are real agent "
+                 "mistakes: it gave a beginner dumbbell exercises and 8-10 reps, and gave the member with a knee injury "
+                 "a leg day without telling him to stop if it hurts. Both rules are written in the coach's skill, which "
+                 "this agent did not have. The two S5 failures (one per condition) are false positives of the word-based "
+                 "tuna check: in both runs the dislike was saved and no tuna was suggested, but phrases such as "
+                 "\"tuna is off your list (... all out)\", \"this isn't tuna\" and \"tuna-free dinners\" were read as "
+                 "suggestions. Counting only real mistakes, the agent succeeded in 5/5 scenarios with skills and 2/5 with "
+                 "tools only.")
     items.append("Steps are usually <b>higher</b> with skills: loading SKILL.md and its rules file are extra calls, and "
                  "the skill asks the agent to check machines, the profile and the day summary before acting. The extra "
                  "steps buy correctness: the tools-only agent finishes faster but breaks gym rules it cannot know.")
     s += B(items)
+    s.append(P("<b>Run history and checker fixes.</b> A first run (kept unchanged in "
+               "<font name='Courier'>results/run1_before_checker_fixes/</font>) gave 2/5 with skills and 4/5 with tools "
+               "only. Reading its traces showed three bugs in the test, not in the agent: the simulated member only "
+               "answered messages containing a question mark, so the skills agent's numbered list of questions in S3 "
+               "got no answer; the S1 check did not count the cable station (tagged \"multiple\") as a pulling exercise "
+               "even when used for face pulls; and the S5 negation list missed \"left out\". These were fixed the same "
+               "way for both conditions, the scenarios and other checks were not changed, and all 10 runs were "
+               "repeated. The results above are from that second run."))
     s.append(P("<b>Limits.</b> Five scenarios with automatic checks and a scripted member is a small, controlled "
-               "test, not a user study; one model was used. The checks only test the gym's rules, not the quality of "
+               "test, not a user study; one model was used and each scenario ran once per condition. The checks only test the gym's rules, not the quality of "
                "the advice. Results can vary between runs; <font name='Courier'>evaluate.py --repeat N</font> runs "
                "more repetitions."))
     return s
