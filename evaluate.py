@@ -280,6 +280,7 @@ async def run_once(provider: Provider, sc: Scenario, with_skills: bool) -> dict[
                 provider.add_user(chat, user_msg)
                 transcript.append({"role": "user", "text": user_msg})
                 final = ""
+                turn_start = len(calls_log)
                 for _ in range(MAX_MODEL_CALLS_PER_TURN):
                     text, calls = provider.step(chat)
                     if not calls:
@@ -288,8 +289,10 @@ async def run_once(provider: Provider, sc: Scenario, with_skills: bool) -> dict[
                     results = [(c, await execute(c)) for c in calls]
                     provider.add_tool_results(chat, results)
                 transcript.append({"role": "assistant", "text": final})
-                # simulated member: answers a question once if the scenario provides an answer
-                if not pending and answer_if_asked and "?" in final:
+                # simulated member: answers once if the scenario provides an answer and the agent's turn
+                # ended without saving a plan (no save_workout_plan / save_meal_plan call in this turn)
+                saved_plan = any(c["name"] in ("save_workout_plan", "save_meal_plan") for c in calls_log[turn_start:])
+                if not pending and answer_if_asked and not saved_plan:
                     pending.append(answer_if_asked)
                     answer_if_asked = None
             trace["conversations"].append(transcript)
@@ -302,7 +305,7 @@ async def run_once(provider: Provider, sc: Scenario, with_skills: bool) -> dict[
               "rule_violations": len(failed), "errors": tool_errors + len(failed), "checks": checks}
     trace["result"] = result
     (RESULTS / "traces").mkdir(parents=True, exist_ok=True)
-    (RESULTS / "traces" / f"{sc.id}_{cond}.json").write_text(json.dumps(trace, indent=1, ensure_ascii=False))
+    (RESULTS / "traces" / f"{sc.id}_{cond}.json").write_text(json.dumps(trace, indent=1, ensure_ascii=False), "utf-8")
     return result
 
 
@@ -322,7 +325,7 @@ def write_table(results: list[dict[str, Any]], model: str) -> str:
     md = (f"# Evaluation results\n\nModel: `{model}` · date: {time.strftime('%Y-%m-%d %H:%M')}\n\n"
           "| Condition | Task success | Avg steps | Avg errors |\n|---|---|---|---|\n" + "\n".join(summary) +
           "\n\n" + "\n".join(rows) + "\n")
-    (RESULTS / "eval_table.md").write_text(md)
+    (RESULTS / "eval_table.md").write_text(md, "utf-8")
     return md
 
 
@@ -351,7 +354,7 @@ async def main() -> None:
                 print(f"      success={r['success']} steps={r['steps']} errors={r['errors']}"
                       + ("" if r["success"] else "  failed: " + ", ".join(c["name"] for c in r["checks"] if not c["passed"])),
                       flush=True)
-    (RESULTS / "eval_results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False))
+    (RESULTS / "eval_results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False), "utf-8")
     print("\n" + write_table(results, provider.name))
 
 

@@ -43,7 +43,7 @@ async def main() -> None:
         line("\n== 2. skills/list")
         listing = await host.list_skills()
         OUT.mkdir(exist_ok=True)
-        (OUT / "skills_list.json").write_text(json.dumps(listing, indent=2, ensure_ascii=False))
+        (OUT / "skills_list.json").write_text(json.dumps(listing, indent=2, ensure_ascii=False), "utf-8")
         for s in host.catalog():
             entry = host.entries[s["uri"]]
             line(f"   - {s['name']}  v{s['version']}  ({len(entry['resources'])} files)")

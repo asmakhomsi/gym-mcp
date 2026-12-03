@@ -66,7 +66,7 @@ def evaluation_section() -> list:
         s.append(P("<b>Results: run <font name='Courier'>python evaluate.py</font>, then "
                    "<font name='Courier'>python make_report.py</font> again.</b>"))
         return s
-    res = json.loads(path.read_text())
+    res = json.loads(path.read_text("utf-8"))
     model = res[0]["model"] if res else "?"
     reps = max(r.get("repeat", 0) for r in res) + 1
     agg = []
@@ -175,7 +175,7 @@ def build() -> None:
             "also enforced in the tools: the calculator never returns less than 1,200/1,500 kcal and refuses under "
             "18, pregnancy or a medical condition, and book_class requires the member's confirmation.")]
 
-    listing = json.loads((ROOT / "results" / "skills_list.json").read_text())
+    listing = json.loads((ROOT / "results" / "skills_list.json").read_text("utf-8"))
     files = sum(len(x["resources"]) for x in listing["skills"])
     s += [P("3. The pilot", h2)]
     s += B(["<b>Server</b> (Python, official MCP SDK 2.x, stdio): 12 tools over mock data (27 machines, 5 classes, "

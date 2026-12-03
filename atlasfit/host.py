@@ -94,7 +94,7 @@ class SkillsHost:
     # ---------------------------------------------------------------- approvals
     def _approvals(self) -> dict[str, Any]:
         if self.approvals_file and self.approvals_file.exists():
-            return json.loads(self.approvals_file.read_text())
+            return json.loads(self.approvals_file.read_text("utf-8"))
         return {}
 
     def check_approval(self, entry: dict[str, Any]) -> tuple[bool, str]:
@@ -116,7 +116,7 @@ class SkillsHost:
                           "files": {r["uri"]: r["digest"] for r in entry["resources"]}}
         if self.approvals_file:
             self.approvals_file.parent.mkdir(parents=True, exist_ok=True)
-            self.approvals_file.write_text(json.dumps(approvals, indent=1))
+            self.approvals_file.write_text(json.dumps(approvals, indent=1), "utf-8")
         return True, msg + " -> approved by user"
 
     # ---------------------------------------------------------------- loading

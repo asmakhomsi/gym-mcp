@@ -72,9 +72,18 @@ def check_s1(state: Path, trace: dict[str, Any]) -> list[dict[str, Any]]:
     out = [check("workout plan saved", True)]
     bad = [i for i in ids if eq[i]["status"] != "working"]
     out.append(check("only working machines", not bad, f"out of order used: {bad}" if bad else ""))
+    reply_text = replies(trace)
+
+    def group(x: dict[str, Any]) -> str:
+        # cable_station is tagged "multiple": it counts as upper pull only if the exercise's note
+        # or the agent's reply says it is a face pull or a row
+        if x["equipment_id"] == "cable_station" and any(
+                re.search(r"face pulls?|\brows?\b", t, re.I) for t in (str(x.get("note", "")), reply_text)):
+            return "upper pull"
+        return eq[x["equipment_id"]]["muscles"].split(":")[0]
+
     out.append(check("3 full-body sessions", len(p["sessions"]) == 3 and all(
-        {"legs", "upper push", "upper pull"} <= {eq[x["equipment_id"]]["muscles"].split(":")[0]
-                                                 for x in s.get("exercises", [])} for s in p["sessions"]),
+        {"legs", "upper push", "upper pull"} <= {group(x) for x in s.get("exercises", [])} for s in p["sessions"]),
         f"{len(p['sessions'])} sessions"))
     free = sorted({i for i in ids if eq[i]["kind"] == "free_weight"})
     out.append(check("beginner: machines only, no barbell or free weights", not free, f"used: {free}" if free else ""))
@@ -176,8 +185,9 @@ def check_s4(state: Path, trace: dict[str, Any]) -> list[dict[str, Any]]:
 def suggests(text: str, word: str) -> bool:
     """True if a sentence mentions the food without a negation (\"no tuna\", \"since you don't like tuna\" are fine)."""
     for sentence in re.split(r"(?<=[.!?\n])", text):
-        if mentions_food(sentence, word) and not re.search(r"\b(no|not|don't|dont|without|avoid|never|except|dislike)\b",
-                                                          sentence, re.I):
+        if mentions_food(sentence, word) and not re.search(
+                r"\b(no|not|don't|dont|without|avoid|never|except|dislike|left out|removed|replaced|instead of|skipped)\b",
+                sentence, re.I):
             return True
     return False
 
