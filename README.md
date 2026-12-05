@@ -9,6 +9,12 @@ procedure for workouts and the nutritionist's procedures for meal prep and daily
 ship and update together from the same server, using the Skills extension
 (SEP-2640, `io.modelcontextprotocol/skills`).
 
+## Demo
+
+![AtlasFit Coach demo](docs/demo.gif)
+
+Replay of the real outputs in results/ (client_demo, the S2 trace with skills, version_demo, evaluation). Rebuild with: `python tools/make_demo_gif.py . docs/demo.gif`
+
 ## What is in the repo
 
 ```

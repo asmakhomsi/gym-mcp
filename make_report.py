@@ -153,8 +153,8 @@ def build() -> None:
             "10-15 reps; in S2 it gave a member with a knee injury a leg day without telling him to stop if it hurts.",
             "From my own experience tracking calories with ChatGPT: it forgot my weight and goal between "
             "conversations and suggested foods I had said I do not like.",
-            "Asked for a meal plan with an incomplete profile, an assistant without the gym's procedure can assume "
-            "an age and a weight instead of asking, and does the calorie arithmetic itself (tested in scenario S3)."])
+            "A general assistant with no access to the member's profile can assume an age and a weight instead of "
+            "asking, and do the calorie arithmetic itself, so a meal plan can rest on invented numbers."])
     s += [P("<b>Need statement.</b> Members need an assistant that follows their gym's current machines and coaching "
             "rules and remembers them; the gym needs to update those rules in one place and have every member's "
             "assistant follow them immediately.")]
